@@ -67,7 +67,7 @@ function showSlide(){
  document.getElementById('dialogKicker').textContent=`بخش ${s.number} از ${allSlides.length}`;
  document.getElementById('dialogTitle').textContent=s.title;
  const body=document.getElementById('dialogBody');
- body.innerHTML='<figure class="lesson-figure"><img src="'+art(s.number)+'" alt="'+(isPhoto(s.number)?'عکس واقعی مرتبط با ':'تصویر آموزشی مرتبط با ')+esc(s.title)+'"><figcaption>'+(artBySlide[s.number]==='uno-led-schematic.svg'?'شماتیک ترسیمی اتصال سری D13، مقاومت 220 اهم، LED و GND':isPhoto(s.number)?'عکس واقعی؛ مشخصات عکاس و مجوز در صفحه اعتبار تصاویر آمده است':'تصویر آموزشی برداری؛ جایگزین عکس قطعه یا نقشه رسمی سازنده نیست')+'</figcaption></figure>'+technicalRef(s.number)+renderBody(s.body);
+ body.innerHTML='<figure class="lesson-figure"><img src="'+art(s.number)+'" alt="'+(isPhoto(s.number)?'عکس واقعی مرتبط با ':'تصویر آموزشی مرتبط با ')+esc(s.title)+'"><figcaption>'+(artBySlide[s.number]==='uno-led-schematic.svg'?'شماتیک ترسیمی اتصال سری D13، مقاومت 220 اهم، LED و GND':artBySlide[s.number]==='uno-pinout-summary.svg'?'نقشه آموزشی خلاصه پایه‌های Uno R3؛ برای جزئیات به نقشه رسمی پیوندشده مراجعه کنید':isPhoto(s.number)?'عکس واقعی؛ مشخصات عکاس و مجوز در صفحه اعتبار تصاویر آمده است':'تصویر آموزشی برداری؛ جایگزین عکس قطعه یا نقشه رسمی سازنده نیست')+'</figcaption></figure>'+technicalRef(s.number)+renderBody(s.body);
  document.getElementById('prevLesson').disabled=current===0;
  document.getElementById('nextLesson').disabled=current===allSlides.length-1;
 }
