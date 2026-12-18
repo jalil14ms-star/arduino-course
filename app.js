@@ -49,7 +49,8 @@ function technicalRef(n){
   ['PCA9685 — پایه‌ها، تغذیه جداگانه سرووها و اتصال I2C؛ Adafruit','https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts'],
   ['PCA9685 — راهنمای کامل اتصال به Arduino؛ Adafruit','https://learn.adafruit.com/16-channel-pwm-servo-driver/hooking-it-up'],
   ['28BYJ-48 همراه ULN2003 — شماتیک، پایه‌ها و اتصال به Arduino؛ MakerGuides','https://www.makerguides.com/28byj-48-stepper-motor-arduino-tutorial/'],
-  ['ULN2003A — دیتاشیت رسمی درایور؛ Texas Instruments (PDF)','https://www.ti.com/lit/ds/symlink/uln2003a.pdf']
+  ['ULN2003A — دیتاشیت رسمی درایور؛ Texas Instruments (PDF)','https://www.ti.com/lit/ds/symlink/uln2003a.pdf'],
+  ['ماژول رله تک‌کانال — پایه‌های VCC/GND/IN و COM/NO/NC و اتصال به Arduino؛ Last Minute Engineers','https://lastminuteengineers.com/one-channel-relay-module-arduino-tutorial/']
  ]);
  if(n===65)return resourceList([
   ['Micro SD — مستندات کتابخانه SD برای Arduino','https://docs.arduino.cc/libraries/sd/'],
