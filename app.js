@@ -12,6 +12,7 @@ function technicalRef(n){
  if(n===36)return '<p class="tech-reference"><a href="https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Mega 2560 (PDF)</a></p>';
  if(n===53)return '<p class="tech-reference"><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">مستندات رسمی و شماتیک سخت‌افزاری Arduino Uno R3</a></p>';
  if(n===61||n===67)return resourceList([
+  ['LDR / فتوسل — راهنمای عکس، مدار تقسیم ولتاژ و اتصال؛ SparkFun','https://learn.sparkfun.com/tutorials/photocell-hookup-guide/all'],
   ['DHT11 و DHT22 — عکس، پایه‌بندی و اتصال به Arduino؛ Adafruit','https://learn.adafruit.com/dht/connecting-to-a-dhtxx-sensor'],
   ['DHT11/DHT22 — آموزش سیم‌کشی و کد Arduino؛ Last Minute Engineers','https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/'],
   ['HC-SR04 — شماتیک اتصال، جدول سیم‌کشی و کد؛ Random Nerd Tutorials','https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/'],
@@ -20,7 +21,8 @@ function technicalRef(n){
   ['MQ-2 — دیتاشیت حسگر و مدار پایه؛ Winsen (PDF)','https://www.winsen-sensor.com/d/files/newpdf/mq-2-%28ver1_6%29---manual.pdf'],
   ['MPU6050 — اتصال I2C، نصب کتابخانه و مثال Arduino؛ Adafruit','https://learn.adafruit.com/mpu6050-6-dof-accelerometer-and-gyro/arduino'],
   ['TCRT5000 / KY-033 — پایه‌ها و راهنمای دنبال‌کردن خط؛ Michael Schoeffler','https://mschoeffler.com/2017/11/27/arduino-tutorial-ir-distance-line-tracing-line-tracking-sensor-mh-sensor-series-ky-033-tcrt5000/'],
-  ['ماژول تشخیص صدا KY-038 — پایه‌ها و اتصال به Arduino؛ ArduWiki','https://arduwiki.com/wiki/Microphone_Sound_Sensor%28KY-038%29']
+  ['ماژول تشخیص صدا KY-038 — پایه‌ها و اتصال به Arduino؛ ArduWiki','https://arduwiki.com/wiki/Microphone_Sound_Sensor%28KY-038%29'],
+  ['ماژول تشخیص باران YL-83 — نقشه اتصال و جدول پایه‌ها؛ Botland','https://botland.store/content/133-Arduino-with-rain-drop-sensor']
  ]);
  if(n===62)return resourceList([
   ['LCD 16×2 — شماتیک، پایه‌ها و کتابخانه LiquidCrystal؛ مستندات رسمی Arduino','https://docs.arduino.cc/learn/electronics/lcd-displays'],
@@ -53,6 +55,7 @@ function technicalRef(n){
   ['Micro SD — مستندات کتابخانه SD برای Arduino','https://docs.arduino.cc/libraries/sd/'],
   ['DS3231 — راهنمای اتصال I2C، پایه‌های SDA/SCL و نمونه کد؛ Random Nerd Tutorials','https://randomnerdtutorials.com/guide-for-real-time-clock-rtc-module-with-arduino-ds1307-and-ds3231/'],
   ['DS3231 — مشخصات و دیتاشیت تراشه؛ Analog Devices','https://www.analog.com/en/products/ds3231.html'],
+  ['EEPROM خارجی سری AT24C32/AT24C64 — دیتاشیت رسمی و پایه‌های I2C؛ Microchip (PDF)','https://ww1.microchip.com/downloads/en/devicedoc/doc0336.pdf'],
   ['EEPROM داخلی Arduino — راهنمای کتابخانه و مثال‌ها','https://docs.arduino.cc/learn/built-in-libraries/eeprom/']
  ]);
  if(n===66)return resourceList([
@@ -146,7 +149,7 @@ search.addEventListener('input',()=>{
  }));
 });
 document.getElementById('menuToggle').onclick=()=>document.getElementById('mainNav').classList.toggle('open');
-fetch('content.json?v=20261218-14').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
+fetch('content.json?v=20261218-15').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
  allSlides=data.slides;groups=data.groups;render(groups);
  document.querySelector('.hero-meta').innerHTML='<span>'+groups.length+' فصل آموزشی</span><span>'+allSlides.length+' بخش محتوایی</span><span>مناسب هنرجویان</span>';
 }).catch(err=>{grid.innerHTML='<p class="load-error">بارگذاری محتوا انجام نشد. صفحه را دوباره بارگذاری کنید.</p>';console.error(err)});
