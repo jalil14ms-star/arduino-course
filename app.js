@@ -15,25 +15,77 @@ const photo={
  ultrasonic:'https://upload.wikimedia.org/wikipedia/commons/d/dd/HC_SR04_Ultrasonic_Module.jpg'
 };
 const artBySlide={
- 1:'uno',2:'workbench.svg',3:'uno',4:'software-flow.svg',5:'projects.svg',6:'projects.svg',
- 7:'uno',8:'uno',9:'mega',10:'nano',
- 11:'uno',12:'uno',13:'uno-pinout-summary.svg',14:'uno-pinout-summary.svg',15:'uno-pinout-summary.svg',16:'uno-pinout-summary.svg',17:'uno-pinout-summary.svg',18:'memory.svg',19:'memory.svg',20:'uno',
- 21:'breadboard',22:'breadboard',23:'led',24:'power.svg',25:'safety.svg',26:'uno-led-schematic.svg',
- 27:'software-flow.svg',28:'software-flow.svg',29:'software-flow.svg',30:'software-flow.svg',31:'software-flow.svg',32:'software-flow.svg',33:'software-flow.svg',
- 34:'dht',35:'lcd',36:'modules.svg',37:'servo',38:'modules.svg',39:'modules.svg',40:'ultrasonic',41:'l298n-uno-wiring.svg',42:'projects.svg',43:'projects.svg',44:'safety.svg',45:'memory.svg',46:'projects.svg',47:'projects.svg',48:'workbench.svg',
- 49:'logic-basics.svg',50:'logic-basics.svg',51:'logic-basics.svg',52:'logic-basics.svg',53:'logic-basics.svg',54:'logic-basics.svg',55:'logic-basics.svg',56:'logic-basics.svg',57:'logic-basics.svg',58:'logic-basics.svg',59:'logic-basics.svg'
+ 1:'logic-basics.svg',
+ 2:'logic-basics.svg',
+ 3:'logic-basics.svg',
+ 4:'logic-basics.svg',
+ 5:'logic-basics.svg',
+ 6:'logic-basics.svg',
+ 7:'logic-basics.svg',
+ 8:'logic-basics.svg',
+ 9:'logic-basics.svg',
+ 10:'logic-basics.svg',
+ 11:'logic-basics.svg',
+ 12:'uno',
+ 13:'workbench.svg',
+ 14:'uno',
+ 15:'software-flow.svg',
+ 16:'projects.svg',
+ 17:'projects.svg',
+ 18:'uno',
+ 19:'uno',
+ 20:'mega',
+ 21:'nano',
+ 22:'uno',
+ 23:'uno',
+ 24:'uno-pinout-summary.svg',
+ 25:'uno-pinout-summary.svg',
+ 26:'uno-pinout-summary.svg',
+ 27:'uno-pinout-summary.svg',
+ 28:'uno-pinout-summary.svg',
+ 29:'memory.svg',
+ 30:'memory.svg',
+ 31:'uno',
+ 32:'breadboard',
+ 33:'breadboard',
+ 34:'led',
+ 35:'power.svg',
+ 36:'safety.svg',
+ 37:'uno-led-schematic.svg',
+ 38:'software-flow.svg',
+ 39:'software-flow.svg',
+ 40:'software-flow.svg',
+ 41:'software-flow.svg',
+ 42:'software-flow.svg',
+ 43:'software-flow.svg',
+ 44:'software-flow.svg',
+ 45:'dht',
+ 46:'lcd',
+ 47:'modules.svg',
+ 48:'servo',
+ 49:'modules.svg',
+ 50:'modules.svg',
+ 51:'ultrasonic',
+ 52:'l298n-uno-wiring.svg',
+ 53:'projects.svg',
+ 54:'projects.svg',
+ 55:'safety.svg',
+ 56:'memory.svg',
+ 57:'projects.svg',
+ 58:'projects.svg',
+ 59:'workbench.svg'
 };
 function art(n){const k=artBySlide[n];return photo[k]||'assets/'+(k||'workbench.svg')}
 function isPhoto(n){return !!photo[artBySlide[n]]}
 function technicalRef(n){
- if(n>=11&&n<=17)return '<p class="tech-reference"><a href="https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Uno R3 (PDF، منبع Arduino)</a></p>';
- if(n===9)return '<p class="tech-reference"><a href="https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Mega 2560 (PDF)</a></p>';
- if(n===26)return '<p class="tech-reference"><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">مستندات رسمی و شماتیک سخت‌افزاری Arduino Uno R3</a></p>';
- if(n===34)return '<p class="tech-reference"><a href="assets/dht11-uno-wiring.svg" target="_blank">نقشه اتصال ماژول DHT11 به Uno</a> · <a href="assets/hcsr04-uno-wiring.svg" target="_blank">نقشه اتصال HC-SR04 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:Arduino_uno_dht11.jpg" target="_blank" rel="noopener">منبع عکس واقعی DHT11 متصل به Uno</a></p>'; 
- if(n===35)return '<p class="tech-reference"><a href="assets/lcd16x2-uno-wiring.svg" target="_blank">نقشه اتصال LCD 16×2 در حالت موازی</a> · <a href="https://commons.wikimedia.org/wiki/File:16x2_LCD_module_board.jpg" target="_blank" rel="noopener">منبع عکس LCD 16×2</a></p>'; 
- if(n===40)return '<p class="tech-reference"><a href="assets/hcsr04-uno-wiring.svg" target="_blank">نقشه اتصال HC-SR04 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg" target="_blank" rel="noopener">منبع عکس واقعی HC-SR04</a></p>'; 
+ if(n>=22&&n<=28)return '<p class="tech-reference"><a href="https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Uno R3 (PDF، منبع Arduino)</a></p>';
+ if(n===20)return '<p class="tech-reference"><a href="https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Mega 2560 (PDF)</a></p>';
+ if(n===48)return '<p class="tech-reference"><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">مستندات رسمی و شماتیک سخت‌افزاری Arduino Uno R3</a></p>';
+ if(n===45)return '<p class="tech-reference"><a href="assets/dht11-uno-wiring.svg" target="_blank">نقشه اتصال ماژول DHT11 به Uno</a> · <a href="assets/hcsr04-uno-wiring.svg" target="_blank">نقشه اتصال HC-SR04 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:Arduino_uno_dht11.jpg" target="_blank" rel="noopener">منبع عکس واقعی DHT11 متصل به Uno</a></p>'; 
+ if(n===46)return '<p class="tech-reference"><a href="assets/lcd16x2-uno-wiring.svg" target="_blank">نقشه اتصال LCD 16×2 در حالت موازی</a> · <a href="https://commons.wikimedia.org/wiki/File:16x2_LCD_module_board.jpg" target="_blank" rel="noopener">منبع عکس LCD 16×2</a></p>'; 
+ if(n===51)return '<p class="tech-reference"><a href="assets/hcsr04-uno-wiring.svg" target="_blank">نقشه اتصال HC-SR04 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg" target="_blank" rel="noopener">منبع عکس واقعی HC-SR04</a></p>'; 
  if(n===37)return '<p class="tech-reference"><a href="assets/sg90-uno-wiring.svg" target="_blank">نقشه اتصال سروو SG90 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:Micro_Servo_Motor_TowerPro_SG90_e_Acess%C3%B3rios.png" target="_blank" rel="noopener">منبع عکس واقعی سروو SG90</a></p>'; 
- if(n===41)return '<p class="tech-reference"><a href="assets/l298n-uno-wiring.svg" target="_blank">نقشه اتصال درایور L298N و دو موتور DC</a> · <a href="https://commons.wikimedia.org/wiki/File:Dosmotorsl298n.jpg" target="_blank" rel="noopener">نمونه شماتیک مرجع در Wikimedia Commons</a></p>';
+ if(n===52)return '<p class="tech-reference"><a href="assets/l298n-uno-wiring.svg" target="_blank">نقشه اتصال درایور L298N و دو موتور DC</a> · <a href="https://commons.wikimedia.org/wiki/File:Dosmotorsl298n.jpg" target="_blank" rel="noopener">نمونه شماتیک مرجع در Wikimedia Commons</a></p>';
  return '';
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -90,7 +142,7 @@ search.addEventListener('input',()=>{
  }));
 });
 document.getElementById('menuToggle').onclick=()=>document.getElementById('mainNav').classList.toggle('open');
-fetch('content.json').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
+fetch('content.json?v=20261218-2').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
  allSlides=data.slides;groups=data.groups;render(groups);
  document.querySelector('.hero-meta').innerHTML='<span>'+groups.length+' فصل آموزشی</span><span>'+allSlides.length+' بخش محتوایی</span><span>مناسب هنرجویان</span>';
 }).catch(err=>{grid.innerHTML='<p class="load-error">بارگذاری محتوا انجام نشد. صفحه را دوباره بارگذاری کنید.</p>';console.error(err)});
