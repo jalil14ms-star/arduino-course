@@ -87,6 +87,17 @@ function technicalRef(n){
   ['L298N — کنترل دو موتور و سیم‌کشی درایور','https://www.youtube.com/watch?v=dyjo_ggEtVU'],
   ['MAX7219 — ساخت نمایشگر ماتریسی و اتصال SPI','https://www.makerguides.com/max7219-led-dot-matrix-display-arduino-tutorial/']
  ]);
+ if(n>=76&&n<=79)return resourceList([
+  ['نرم‌افزار Arduinotion — صفحه رسمی Google Play','https://play.google.com/store/apps/details?id=com.silikondagi.arduinotion'],
+  ['شروع پروژه Arduino Uno در Wokwi','https://wokwi.com/projects/new/arduino-uno'],
+  ['راهنمای قطعه شستی فشاری Wokwi و نام پایه‌ها','https://docs.wokwi.com/parts/wokwi-pushbutton'],
+  ['مستندات رسمی Arduino — پایه‌های دیجیتال و INPUT_PULLUP','https://docs.arduino.cc/learn/microcontrollers/digital-pins/'],
+  ['مستندات رسمی Wokwi — شبیه‌ساز و قطعات','https://docs.wokwi.com/'],
+  ['فایل‌های کامل پروژه ۰۱ در مخزن آموزشی','https://github.com/jalil14ms-star/arduino-course/tree/main/projects/01-led-pushbutton'],
+  ['کد کامل sketch.ino پروژه ۰۱','https://github.com/jalil14ms-star/arduino-course/blob/main/projects/01-led-pushbutton/sketch.ino'],
+  ['نقشه diagram.json پروژه ۰۱ برای Wokwi','https://github.com/jalil14ms-star/arduino-course/blob/main/projects/01-led-pushbutton/diagram.json'],
+  ['شماتیک فنی مدار LED و شستی','assets/led-button-wiring.svg']
+ ]);
  return '';
 }
 const photo={
@@ -144,7 +155,7 @@ const artBySlide={
  57:'compiler-flow.svg',58:'debugger-flow.svg',59:'bootloader-flow.svg',60:'ideLegacy',
  61:'dht',62:'lcd',63:'hc05Setup',64:'servo',65:'rtcModule',66:'sensorShield',
  67:'ultrasonic',68:'l298n-uno-wiring.svg',69:'arduinoRobotSide',70:'arduinoBreadboard',
- 71:'solderingWorkbench',72:'integratedCircuit',73:'ideV2',74:'arduinoRobotTop',75:'electronicsWorkbench'
+ 71:'solderingWorkbench',72:'integratedCircuit',73:'ideV2',74:'arduinoRobotTop',75:'electronicsWorkbench',76:'led-button-wiring.svg',77:'arduino-workflow.svg',78:'led-button-wiring.svg',79:'project-testing-flow.svg'
 };
 function art(n){const k=artBySlide[n];return photo[k]||'assets/'+(k||'workbench.svg');}
 function isPhoto(n){return !!photo[artBySlide[n]];}
@@ -209,7 +220,7 @@ search.addEventListener('input',()=>{
  }));
 });
 document.getElementById('menuToggle').onclick=()=>document.getElementById('mainNav').classList.toggle('open');
-fetch('content.json?v=20261218-16',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' هنگام دریافت content.json');const type=r.headers.get('content-type')||'';if(!type.includes('json'))throw new Error('پاسخ سرور JSON نیست: '+type);return r.json()}).then(data=>{
+fetch('content.json?v=20261219-01',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' هنگام دریافت content.json');const type=r.headers.get('content-type')||'';if(!type.includes('json'))throw new Error('پاسخ سرور JSON نیست: '+type);return r.json()}).then(data=>{
  allSlides=data.slides;groups=data.groups;render(groups);
  document.querySelector('.hero-meta').innerHTML='<span>'+groups.length+' فصل آموزشی</span><span>'+allSlides.length+' بخش محتوایی</span><span>مناسب هنرجویان</span>';
 }).catch(err=>{grid.innerHTML='<p class="load-error">بارگذاری محتوا انجام نشد. صفحه را دوباره بارگذاری کنید.</p>';console.error(err)});
