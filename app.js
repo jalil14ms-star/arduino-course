@@ -150,7 +150,7 @@ search.addEventListener('input',()=>{
  }));
 });
 document.getElementById('menuToggle').onclick=()=>document.getElementById('mainNav').classList.toggle('open');
-fetch('content.json?v=20261218-15').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
+fetch('content.json?v=20261218-16',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' هنگام دریافت content.json');const type=r.headers.get('content-type')||'';if(!type.includes('json'))throw new Error('پاسخ سرور JSON نیست: '+type);return r.json()}).then(data=>{
  allSlides=data.slides;groups=data.groups;render(groups);
  document.querySelector('.hero-meta').innerHTML='<span>'+groups.length+' فصل آموزشی</span><span>'+allSlides.length+' بخش محتوایی</span><span>مناسب هنرجویان</span>';
 }).catch(err=>{grid.innerHTML='<p class="load-error">بارگذاری محتوا انجام نشد. صفحه را دوباره بارگذاری کنید.</p>';console.error(err)});
