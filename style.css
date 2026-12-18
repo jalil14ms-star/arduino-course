@@ -18,3 +18,9 @@
 @media(max-width:640px){.chapter-art{height:170px}.lesson-figure img{max-height:250px}.lesson-table th,.lesson-table td{padding:8px;font-size:.9rem}}
 
 .tech-reference{margin:0 0 18px;padding:12px 15px;border-right:4px solid #16836f;background:#eef8f5;border-radius:8px;line-height:1.9}.tech-reference a{color:#116b5d;font-weight:700;text-decoration:underline}
+
+/* Multi-diagram lesson gallery: no fixed image-count limit */
+.lesson-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.lesson-gallery .lesson-figure{margin:0 0 18px;min-width:0}
+.lesson-gallery .lesson-figure img{width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
+@media(max-width:640px){.lesson-gallery{grid-template-columns:1fr}.lesson-gallery .lesson-figure img{max-height:none}}
