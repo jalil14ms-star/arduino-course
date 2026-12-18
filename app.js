@@ -38,6 +38,8 @@ const photo={
  ideBlank:'https://upload.wikimedia.org/wikipedia/commons/0/0c/IDEblank.jpg',
  ideLegacy:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Arduino_IDE_-_v0011_Alpha.png/250px-Arduino_IDE_-_v0011_Alpha.png',
  hc05Setup:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Arduino_UNO_%2B_HC-SR04_%2B_HC_05_%2B_breadboard_-_side_view_00.jpg/1280px-Arduino_UNO_%2B_HC-SR04_%2B_HC_05_%2B_breadboard_-_side_view_00.jpg',
+ rtcModule:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/DS3231_based_RTC_module.jpg/1280px-DS3231_based_RTC_module.jpg',
+ sensorShield:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/HW-857.jpg/1280px-HW-857.jpg',
 };
 const artBySlide={
  1:'logicGate',
@@ -88,8 +90,8 @@ const artBySlide={
  46:'lcd',
  47:'hc05Setup',
  48:'servo',
- 49:'modules.svg',
- 50:'modules.svg',
+ 49:'rtcModule',
+ 50:'sensorShield',
  51:'ultrasonic',
  52:'l298n-uno-wiring.svg',
  53:'arduinoRobotSide',
