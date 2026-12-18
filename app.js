@@ -20,7 +20,8 @@ const artBySlide={
  11:'uno',12:'uno',13:'uno-pinout-summary.svg',14:'uno-pinout-summary.svg',15:'uno-pinout-summary.svg',16:'uno-pinout-summary.svg',17:'uno-pinout-summary.svg',18:'memory.svg',19:'memory.svg',20:'uno',
  21:'breadboard',22:'breadboard',23:'led',24:'power.svg',25:'safety.svg',26:'uno-led-schematic.svg',
  27:'software-flow.svg',28:'software-flow.svg',29:'software-flow.svg',30:'software-flow.svg',31:'software-flow.svg',32:'software-flow.svg',33:'software-flow.svg',
- 34:'dht',35:'lcd',36:'modules.svg',37:'servo',38:'modules.svg',39:'modules.svg',40:'ultrasonic',41:'l298n-uno-wiring.svg',42:'projects.svg',43:'projects.svg',44:'safety.svg',45:'memory.svg',46:'projects.svg',47:'projects.svg',48:'workbench.svg'
+ 34:'dht',35:'lcd',36:'modules.svg',37:'servo',38:'modules.svg',39:'modules.svg',40:'ultrasonic',41:'l298n-uno-wiring.svg',42:'projects.svg',43:'projects.svg',44:'safety.svg',45:'memory.svg',46:'projects.svg',47:'projects.svg',48:'workbench.svg',
+ 49:'logic-basics.svg',50:'logic-basics.svg',51:'logic-basics.svg',52:'logic-basics.svg',53:'logic-basics.svg',54:'logic-basics.svg',55:'logic-basics.svg',56:'logic-basics.svg',57:'logic-basics.svg',58:'logic-basics.svg',59:'logic-basics.svg'
 };
 function art(n){const k=artBySlide[n];return photo[k]||'assets/'+(k||'workbench.svg')}
 function isPhoto(n){return !!photo[artBySlide[n]]}
