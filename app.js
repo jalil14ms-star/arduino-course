@@ -3,21 +3,31 @@ const search=document.getElementById('searchInput');
 const dlg=document.getElementById('lessonDialog');
 let allSlides=[],groups=[],current=0;
 const photo={
- uno:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Arduino-uno-perspective.jpg/1024px-Arduino-uno-perspective.jpg',
- mega:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Arduino_Mega2560.jpg/1280px-Arduino_Mega2560.jpg',
- nano:'https://upload.wikimedia.org/wikipedia/commons/1/11/Arduino_Nano_on_table.jpg',
- breadboard:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Breadboard.jpg/960px-Breadboard.jpg'
+ uno:'https://upload.wikimedia.org/wikipedia/commons/d/de/Arduino_Uno_board.jpg',
+ unoDiagram:'https://upload.wikimedia.org/wikipedia/commons/b/b8/ArduinoUNO.png',
+ mega:'https://upload.wikimedia.org/wikipedia/commons/2/2c/Arduino_Mega_2560.jpg',
+ nano:'https://upload.wikimedia.org/wikipedia/commons/6/6c/Arduino_Nano_V3.0.JPG',
+ breadboard:'https://upload.wikimedia.org/wikipedia/commons/0/09/Breadboard.jpg',
+ led:'https://upload.wikimedia.org/wikipedia/commons/9/90/Electronic-Component-Red-LED.jpg',
+ ultrasonic:'https://upload.wikimedia.org/wikipedia/commons/d/dd/HC_SR04_Ultrasonic_Module.jpg'
 };
 const artBySlide={
  1:'uno',2:'workbench.svg',3:'uno',4:'software-flow.svg',5:'projects.svg',6:'projects.svg',
- 7:'boards.svg',8:'uno',9:'mega',10:'boards.svg',
- 11:'uno',12:'uno',13:'uno',14:'uno',15:'uno',16:'uno',17:'uno',18:'memory.svg',19:'memory.svg',20:'uno',
- 21:'breadboard',22:'breadboard',23:'breadboard',24:'power.svg',25:'safety.svg',26:'breadboard',
+ 7:'uno',8:'uno',9:'mega',10:'nano',
+ 11:'uno',12:'uno',13:'unoDiagram',14:'unoDiagram',15:'unoDiagram',16:'unoDiagram',17:'unoDiagram',18:'memory.svg',19:'memory.svg',20:'uno',
+ 21:'breadboard',22:'breadboard',23:'led',24:'power.svg',25:'safety.svg',26:'uno-led-schematic.svg',
  27:'software-flow.svg',28:'software-flow.svg',29:'software-flow.svg',30:'software-flow.svg',31:'software-flow.svg',32:'software-flow.svg',33:'software-flow.svg',
- 34:'sensors.svg',35:'modules.svg',36:'modules.svg',37:'modules.svg',38:'modules.svg',39:'modules.svg',40:'sensors.svg',41:'modules.svg',42:'projects.svg',43:'projects.svg',44:'safety.svg',45:'memory.svg',46:'projects.svg',47:'projects.svg',48:'workbench.svg'
+ 34:'ultrasonic',35:'modules.svg',36:'modules.svg',37:'modules.svg',38:'modules.svg',39:'modules.svg',40:'sensors.svg',41:'modules.svg',42:'projects.svg',43:'projects.svg',44:'safety.svg',45:'memory.svg',46:'projects.svg',47:'projects.svg',48:'workbench.svg'
 };
 function art(n){const k=artBySlide[n];return photo[k]||'assets/'+(k||'workbench.svg')}
 function isPhoto(n){return !!photo[artBySlide[n]]}
+function technicalRef(n){
+ if(n>=11&&n<=17)return '<p class="tech-reference"><a href="https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Uno R3 (PDF، منبع Arduino)</a></p>';
+ if(n===9)return '<p class="tech-reference"><a href="https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Mega 2560 (PDF)</a></p>';
+ if(n===26)return '<p class="tech-reference"><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">مستندات رسمی و شماتیک سخت‌افزاری Arduino Uno R3</a></p>';
+ if(n===34)return '<p class="tech-reference"><a href="https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg" target="_blank" rel="noopener">منبع عکس ماژول HC-SR04 و اطلاعات مجوز</a></p>';
+ return '';
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(list){
  grid.innerHTML='';
@@ -57,7 +67,7 @@ function showSlide(){
  document.getElementById('dialogKicker').textContent=`بخش ${s.number} از ${allSlides.length}`;
  document.getElementById('dialogTitle').textContent=s.title;
  const body=document.getElementById('dialogBody');
- body.innerHTML=`<figure class="lesson-figure"><img src="${art(s.number)}" alt="عکس واقعی یا تصویر فنی مرتبط با ${esc(s.title)}"><figcaption>${isPhoto(s.number)?'عکس واقعی قطعه/برد؛ منبع و مجوز در صفحه «اعتبار تصاویر» درج شده است':'نمای آموزشی وکتوری؛ برای شماتیک اتصال باید به نقشه فنی همان قطعه مراجعه شود'}</figcaption></figure>`+renderBody(s.body);
+ body.innerHTML='<figure class="lesson-figure"><img src="'+art(s.number)+'" alt="'+(isPhoto(s.number)?'عکس واقعی مرتبط با ':'تصویر آموزشی مرتبط با ')+esc(s.title)+'"><figcaption>'+(artBySlide[s.number]==='uno-led-schematic.svg'?'شماتیک ترسیمی اتصال سری D13، مقاومت 220 اهم، LED و GND':isPhoto(s.number)?'عکس واقعی؛ مشخصات عکاس و مجوز در صفحه اعتبار تصاویر آمده است':'تصویر آموزشی برداری؛ جایگزین عکس قطعه یا نقشه رسمی سازنده نیست')+'</figcaption></figure>'+technicalRef(s.number)+renderBody(s.body);
  document.getElementById('prevLesson').disabled=current===0;
  document.getElementById('nextLesson').disabled=current===allSlides.length-1;
 }
