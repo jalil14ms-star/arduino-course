@@ -302,7 +302,7 @@
       "body": "بردهای آموزشی و عمومی\n\nArduino Uno R3\n\n• برد پیشنهادی برای شروع\n• ۱۴ پایه دیجیتال\n• ۶ ورودی آنالوگ\n• مناسب LED، سنسور و ربات مقدماتی\n\nArduino Mega 2560\n\n• تعداد پایه‌های بیشتر\n• حافظه بیشتر از Uno R3\n• مناسب پروژه‌های بزرگ‌تر\n• مناسب سنسورها و نمایشگرهای متعدد\n\nArduino Nano\n\n• کوچک و کم‌حجم\n• مناسب مدارهای فشرده\n• مناسب ربات کوچک\n• خانواده‌ای با نسخه‌های متفاوت",
       "images": [
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/de/de/Arduino_Uno_board.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Arduino_Uno_board.jpg",
           "caption": "برد توسعه Arduino Uno R3 — عکس واقعی خود برد"
         },
         {
@@ -331,7 +331,7 @@
       "body": "۵. آشنایی کامل با Arduino Uno R3\n\nUno R3 از میکروکنترلر ATmega328P استفاده می‌کند. این برد برای آموزش، نمونه‌سازی و پروژه‌های عمومی بسیار مناسب است.\n\nUNO\n\nATmega328P\n\nویژگی | مشخصات\n\nولتاژ کاری | ۵ ولت\n\nسرعت پردازنده | ۱۶ مگاهرتز\n\nپایه دیجیتال | ۱۴ عدد\n\nورودی آنالوگ | ۶ عدد\n\nPWM | ۶ پایه\n\nارتباط | UART، I2C، SPI",
       "images": [
         {
-          "src": "https://upload.wikimedia.org/wikipedia/commons/de/de/Arduino_Uno_board.jpg",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Arduino_Uno_board.jpg",
           "caption": "برد توسعه Arduino Uno R3 — نمای کامل برد"
         }
       ]
