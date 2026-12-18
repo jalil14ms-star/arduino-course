@@ -24,3 +24,6 @@
 .lesson-gallery .lesson-figure{margin:0 0 18px;min-width:0}
 .lesson-gallery .lesson-figure img{width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
 @media(max-width:640px){.lesson-gallery{grid-template-columns:1fr}.lesson-gallery .lesson-figure img{max-height:none}}
+
+.lesson-code{direction:ltr;text-align:left;white-space:pre;overflow:auto;padding:16px 18px;margin:16px 0;background:#102a43;color:#eef6fa;border-radius:12px;font:13px/1.75 Consolas,Monaco,monospace;tab-size:2}
+.lesson-code code{font:inherit}
