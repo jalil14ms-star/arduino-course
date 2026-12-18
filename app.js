@@ -152,6 +152,11 @@ function renderBody(raw){
  const lines=raw.split('\n').map(x=>x.trim()).filter(Boolean);
  let out='',i=0;
  while(i<lines.length){
+  if(lines[i].startsWith('```')){
+   i++;const code=[];while(i<lines.length&&!lines[i].startsWith('```')){code.push(lines[i]);i++;}
+   if(i<lines.length)i++;
+   out+='<pre class="lesson-code"><code>'+esc(code.join('\n'))+'</code></pre>';continue;
+  }
   if(lines[i].includes(' | ')){
    const rows=[];
    while(i<lines.length&&lines[i].includes(' | ')){rows.push(lines[i].split(' | ').map(x=>x.trim()));i++;}
@@ -190,7 +195,7 @@ search.addEventListener('input',()=>{
  }));
 });
 document.getElementById('menuToggle').onclick=()=>document.getElementById('mainNav').classList.toggle('open');
-fetch('content.json?v=20261218-9').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
+fetch('content.json?v=20261218-10').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
  allSlides=data.slides;groups=data.groups;render(groups);
  document.querySelector('.hero-meta').innerHTML='<span>'+groups.length+' فصل آموزشی</span><span>'+allSlides.length+' بخش محتوایی</span><span>مناسب هنرجویان</span>';
 }).catch(err=>{grid.innerHTML='<p class="load-error">بارگذاری محتوا انجام نشد. صفحه را دوباره بارگذاری کنید.</p>';console.error(err)});
