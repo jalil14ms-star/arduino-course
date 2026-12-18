@@ -2,15 +2,22 @@ const grid=document.getElementById('chapterGrid');
 const search=document.getElementById('searchInput');
 const dlg=document.getElementById('lessonDialog');
 let allSlides=[],groups=[],current=0;
+const photo={
+ uno:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Arduino-uno-perspective.jpg/1024px-Arduino-uno-perspective.jpg',
+ mega:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Arduino_Mega_2560.jpg/1280px-Arduino_Mega_2560.jpg',
+ nano:'https://upload.wikimedia.org/wikipedia/commons/1/11/Arduino_Nano_on_table.jpg',
+ breadboard:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Breadboard.jpg/960px-Breadboard.jpg'
+};
 const artBySlide={
- 1:'workbench.svg',2:'projects.svg',3:'workbench.svg',4:'software-flow.svg',5:'projects.svg',6:'projects.svg',
- 7:'boards.svg',8:'boards.svg',9:'boards.svg',10:'boards.svg',
- 11:'uno-pinout.svg',12:'uno-pinout.svg',13:'uno-pinout.svg',14:'uno-pinout.svg',15:'uno-pinout.svg',16:'uno-pinout.svg',17:'power.svg',18:'memory.svg',19:'memory.svg',20:'boards.svg',
- 21:'modules.svg',22:'led-circuit.svg',23:'modules.svg',24:'power.svg',25:'safety.svg',26:'led-circuit.svg',
+ 1:'uno',2:'workbench.svg',3:'uno',4:'software-flow.svg',5:'projects.svg',6:'projects.svg',
+ 7:'boards.svg',8:'uno',9:'mega',10:'boards.svg',
+ 11:'uno',12:'uno',13:'uno',14:'uno',15:'uno',16:'uno',17:'uno',18:'memory.svg',19:'memory.svg',20:'uno',
+ 21:'breadboard',22:'breadboard',23:'breadboard',24:'power.svg',25:'safety.svg',26:'breadboard',
  27:'software-flow.svg',28:'software-flow.svg',29:'software-flow.svg',30:'software-flow.svg',31:'software-flow.svg',32:'software-flow.svg',33:'software-flow.svg',
  34:'sensors.svg',35:'modules.svg',36:'modules.svg',37:'modules.svg',38:'modules.svg',39:'modules.svg',40:'sensors.svg',41:'modules.svg',42:'projects.svg',43:'projects.svg',44:'safety.svg',45:'memory.svg',46:'projects.svg',47:'projects.svg',48:'workbench.svg'
 };
-function art(n){return 'assets/'+(artBySlide[n]||'workbench.svg')}
+function art(n){const k=artBySlide[n];return photo[k]||'assets/'+(k||'workbench.svg')}
+function isPhoto(n){return !!photo[artBySlide[n]]}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(list){
  grid.innerHTML='';
@@ -50,7 +57,7 @@ function showSlide(){
  document.getElementById('dialogKicker').textContent=`بخش ${s.number} از ${allSlides.length}`;
  document.getElementById('dialogTitle').textContent=s.title;
  const body=document.getElementById('dialogBody');
- body.innerHTML=`<figure class="lesson-figure"><img src="${art(s.number)}" alt="تصویر و شماتیک ${esc(s.title)}"><figcaption>نمای آموزشی مرتبط با این مبحث</figcaption></figure>`+renderBody(s.body);
+ body.innerHTML=`<figure class="lesson-figure"><img src="${art(s.number)}" alt="عکس واقعی یا تصویر فنی مرتبط با ${esc(s.title)}"><figcaption>${isPhoto(s.number)?'عکس واقعی قطعه/برد؛ منبع و مجوز در صفحه «اعتبار تصاویر» درج شده است':'نمای آموزشی وکتوری؛ برای شماتیک اتصال باید به نقشه فنی همان قطعه مراجعه شود'}</figcaption></figure>`+renderBody(s.body);
  document.getElementById('prevLesson').disabled=current===0;
  document.getElementById('nextLesson').disabled=current===allSlides.length-1;
 }
