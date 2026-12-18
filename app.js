@@ -5,7 +5,7 @@ let allSlides=[],groups=[],current=0;
 const photo={
  uno:'https://upload.wikimedia.org/wikipedia/commons/d/de/Arduino_Uno_board.jpg',
  unoDiagram:'https://upload.wikimedia.org/wikipedia/commons/b/b8/ArduinoUNO.png',
- mega:'https://upload.wikimedia.org/wikipedia/commons/2/2c/Arduino_Mega_2560.jpg',
+ mega:'https://upload.wikimedia.org/wikipedia/commons/6/64/Arduino_MEGA2560.png',
  nano:'https://upload.wikimedia.org/wikipedia/commons/6/6c/Arduino_Nano_V3.0.JPG',
  breadboard:'https://upload.wikimedia.org/wikipedia/commons/0/09/Breadboard.jpg',
  led:'https://upload.wikimedia.org/wikipedia/commons/9/90/Electronic-Component-Red-LED.jpg',
