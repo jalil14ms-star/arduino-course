@@ -89,6 +89,21 @@ function technicalRef(n){
  ]);
  return '';
 }
+function art(start){
+ const images={
+  1:'assets/logic-basics.svg',
+  28:'assets/workbench.svg',
+  34:'assets/boards.svg',
+  38:'assets/boards.svg',
+  48:'assets/modules.svg',
+  51:'assets/power.svg',
+  54:'assets/software-flow.svg',
+  61:'assets/sensors.svg',
+  66:'assets/projects.svg',
+  71:'assets/safety.svg'
+ };
+ return images[start]||'assets/logic-basics.svg';
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(list){
  grid.innerHTML='';
