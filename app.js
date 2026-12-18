@@ -123,6 +123,7 @@ function isPhoto(n){return !!photo[artBySlide[n]]}
 function technicalRef(n){
  if(n===19)return '<p class="tech-reference"><a href="https://www.ti.com/product/SN74HC08" target="_blank" rel="noopener">مشخصات و دیتاشیت 74HC08 از Texas Instruments</a> · <a href="https://www.ti.com/product/SN74LS08" target="_blank" rel="noopener">مشخصات 74LS08</a></p>';
  if(n===20)return '<p class="tech-reference"><a href="https://www.ti.com/lit/ds/symlink/sn74hc08.pdf" target="_blank" rel="noopener">دیتاشیت رسمی SN74HC08؛ محدوده تغذیه ۲ تا ۶ ولت</a> · <a href="https://www.ti.com/product/SN74LS08" target="_blank" rel="noopener">دیتاشیت/مشخصات SN74LS08؛ تغذیه ۴٫۷۵ تا ۵٫۲۵ ولت</a></p>';
+ if(n===25)return '<p class="tech-reference"><a href="https://www.ti.com/lit/ds/symlink/sn5476.pdf" target="_blank" rel="noopener">دیتاشیت رسمی SN74LS76A؛ پایه‌ها، جدول عملکرد و لبه کلاک</a></p>';
  if(n===26)return '<p class="tech-reference"><a href="https://www.ti.com/lit/ds/symlink/sn74hc74.pdf" target="_blank" rel="noopener">دیتاشیت رسمی SN74HC74؛ جدول پایه‌ها، عملکرد و مشخصات الکتریکی</a></p>';
  if(n>=38&&n<=44)return '<p class="tech-reference"><a href="https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Uno R3 (PDF، منبع Arduino)</a></p>';
  if(n===36)return '<p class="tech-reference"><a href="https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Mega 2560 (PDF)</a></p>';
@@ -195,7 +196,7 @@ search.addEventListener('input',()=>{
  }));
 });
 document.getElementById('menuToggle').onclick=()=>document.getElementById('mainNav').classList.toggle('open');
-fetch('content.json?v=20261218-10').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
+fetch('content.json?v=20261218-11').then(r=>{if(!r.ok)throw new Error('خطا در دریافت محتوای آموزش');return r.json()}).then(data=>{
  allSlides=data.slides;groups=data.groups;render(groups);
  document.querySelector('.hero-meta').innerHTML='<span>'+groups.length+' فصل آموزشی</span><span>'+allSlides.length+' بخش محتوایی</span><span>مناسب هنرجویان</span>';
 }).catch(err=>{grid.innerHTML='<p class="load-error">بارگذاری محتوا انجام نشد. صفحه را دوباره بارگذاری کنید.</p>';console.error(err)});
