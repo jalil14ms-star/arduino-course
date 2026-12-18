@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="1200" height="760" rx="28" fill="#f3f7f8"/>
+<text x="600" y="62" text-anchor="middle" font-family="Tahoma,Arial" font-size="34" font-weight="bold" fill="#163746">مبانی سیستم‌های دیجیتال</text>
+<rect x="55" y="100" width="520" height="260" rx="22" fill="#fff" stroke="#c9dadd" stroke-width="3"/>
+<text x="315" y="145" text-anchor="middle" font-family="Tahoma,Arial" font-size="25" font-weight="bold" fill="#126e75">آنالوگ و دیجیتال</text>
+<path d="M100 285 C145 185 190 185 235 285 S325 385 370 285 S460 185 530 285" fill="none" stroke="#d58a27" stroke-width="7"/>
+<path d="M100 320 H150 V220 H240 V320 H330 V220 H420 V320 H530" fill="none" stroke="#147b87" stroke-width="7" stroke-linejoin="round"/>
+<text x="130" y="190" font-family="Tahoma,Arial" font-size="18" fill="#a96c19">پیوسته</text>
+<text x="445" y="190" font-family="Tahoma,Arial" font-size="18" fill="#147b87">دو سطح</text>
+<rect x="625" y="100" width="520" height="260" rx="22" fill="#fff" stroke="#c9dadd" stroke-width="3"/>
+<text x="885" y="145" text-anchor="middle" font-family="Tahoma,Arial" font-size="25" font-weight="bold" fill="#126e75">لبه‌ها و پالس دیجیتال</text>
+<path d="M680 305 H750 V205 H860 V305 H970 V205 H1080 V305" fill="none" stroke="#147b87" stroke-width="8" stroke-linejoin="round"/>
+<path d="M750 180 V330 M860 180 V330 M970 180 V330 M1080 180 V330" stroke="#d7e3e5" stroke-width="2" stroke-dasharray="6 7"/>
+<text x="805" y="190" text-anchor="middle" font-family="Tahoma,Arial" font-size="17" fill="#163746">HIGH</text>
+<text x="690" y="335" font-family="Tahoma,Arial" font-size="17" fill="#163746">LOW</text>
+<text x="755" y="350" font-family="Tahoma,Arial" font-size="15" fill="#557080">لبه بالا</text>
+<text x="970" y="350" font-family="Tahoma,Arial" font-size="15" fill="#557080">لبه پایین</text>
+<rect x="55" y="395" width="1090" height="310" rx="22" fill="#fff" stroke="#c9dadd" stroke-width="3"/>
+<text x="600" y="440" text-anchor="middle" font-family="Tahoma,Arial" font-size="25" font-weight="bold" fill="#126e75">مدار ورودی کلید با مقاومت Pull-down</text>
+<path d="M190 520 H320" stroke="#163746" stroke-width="5"/>
+<circle cx="320" cy="520" r="8" fill="#163746"/>
+<path d="M320 520 L390 475" stroke="#163746" stroke-width="6" stroke-linecap="round"/>
+<circle cx="405" cy="465" r="8" fill="#163746"/>
+<path d="M405 465 H520 V520 H650" fill="none" stroke="#163746" stroke-width="5"/>
+<path d="M650 520 V560 l-18 10 36 18 -36 18 36 18 -18 10 V650" fill="none" stroke="#147b87" stroke-width="5"/>
+<path d="M650 650 V670" stroke="#163746" stroke-width="5"/>
+<path d="M620 670 H680 M630 680 H670 M642 690 H658" stroke="#163746" stroke-width="4"/>
+<path d="M190 520 V485" stroke="#163746" stroke-width="5"/>
+<path d="M165 485 H215" stroke="#163746" stroke-width="5"/>
+<path d="M165 485 V470 M215 485 V470" stroke="#163746" stroke-width="5"/>
+<path d="M190 470 V455" stroke="#163746" stroke-width="5"/>
+<text x="190" y="445" text-anchor="middle" font-family="Tahoma,Arial" font-size="20" fill="#163746">+5V</text>
+<text x="390" y="445" text-anchor="middle" font-family="Tahoma,Arial" font-size="18" fill="#163746">کلید فشاری</text>
+<text x="690" y="590" font-family="Tahoma,Arial" font-size="18" fill="#163746">۱۰kΩ</text>
+<path d="M650 520 H820" stroke="#163746" stroke-width="5"/>
+<circle cx="820" cy="520" r="8" fill="#147b87"/>
+<path d="M820 520 H950" stroke="#147b87" stroke-width="5"/>
+<rect x="950" y="488" width="150" height="64" rx="12" fill="#e7f2f3" stroke="#147b87" stroke-width="3"/>
+<text x="1025" y="528" text-anchor="middle" font-family="Tahoma,Arial" font-size="20" fill="#163746">ورودی دیجیتال</text>
+<text x="820" y="485" text-anchor="middle" font-family="Tahoma,Arial" font-size="17" fill="#147b87">گره ورودی</text>
+<text x="600" y="730" text-anchor="middle" font-family="Tahoma,Arial" font-size="16" fill="#557080">در حالت کلید باز: LOW  |  در حالت کلید فشرده: HIGH</text>
+</svg>
