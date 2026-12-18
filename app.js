@@ -4,9 +4,9 @@ const dlg=document.getElementById('lessonDialog');
 let allSlides=[],groups=[],current=0;
 const photo={
  uno:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Arduino-uno-perspective.jpg/1024px-Arduino-uno-perspective.jpg',
- mega:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Arduino_Mega_2560.jpg/1280px-Arduino_Mega_2560.jpg',
+ mega:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Arduino_Mega2560.jpg/1280px-Arduino_Mega2560.jpg',
  nano:'https://upload.wikimedia.org/wikipedia/commons/1/11/Arduino_Nano_on_table.jpg',
- breadboard:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Breadboard.jpg/960px-Breadboard.jpg'
+ breadboard:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Breadboard.jpg/960px-Breadboard.jpg'
 };
 const artBySlide={
  1:'uno',2:'workbench.svg',3:'uno',4:'software-flow.svg',5:'projects.svg',6:'projects.svg',
