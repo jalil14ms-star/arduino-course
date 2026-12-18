@@ -97,9 +97,9 @@ const artBySlide={
  53:'arduinoRobotSide',
  54:'arduinoBreadboard',
  55:'solderingWorkbench',
- 56:'memory.svg',
- 57:'projects.svg',
- 58:'projects.svg',
+ 56:'integratedCircuit',
+ 57:'ideV2',
+ 58:'arduinoRobotTop',
  59:'electronicsWorkbench'
 };
 function art(n){const k=artBySlide[n];return photo[k]||'assets/'+(k||'workbench.svg')}
