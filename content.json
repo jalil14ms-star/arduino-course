@@ -470,6 +470,14 @@
         {
           "src": "https://upload.wikimedia.org/wikipedia/commons/d/dd/HC_SR04_Ultrasonic_Module.jpg",
           "caption": "ماژول فاصله‌سنج فراصوت HC-SR04 — عکس واقعی خود ماژول"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/LDResistor.jpg",
+          "caption": "حسگر نوری LDR (فتورزیستور) — عکس واقعی قطعه"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/GY-521_MPU-6050_Module_3_Axis_Gyroscope_%2B_Accelerometer_0487.jpg",
+          "caption": "ماژول شتاب‌سنج و ژیروسکوپ GY-521 مبتنی بر MPU6050 — عکس واقعی ماژول"
         }
       ]
     },
@@ -487,7 +495,21 @@
     {
       "number": 63,
       "title": "ماژول‌های ارتباطی",
-      "body": "ماژول‌های ارتباطی\n\nماژول | کاربرد\n\nHC-05 | ارتباط سریال بلوتوث؛ کنترل پروژه با موبایل سازگار\n\nESP8266 / ESP-01 | اتصال Wi‑Fi و شبکه\n\nNRF24L01 | تبادل داده بی‌سیم بین دستگاه‌ها\n\nRC522 RFID | خواندن کارت و تگ سازگار\n\nGPS NEO-6M | دریافت اطلاعات موقعیت جغرافیایی\n\nبرخی ماژول‌ها با منطق ۳٫۳ ولت کار می‌کنند؛ برای اتصال به Uno پنج‌ولتی ممکن است مبدل سطح منطقی لازم باشد."
+      "body": "ماژول‌های ارتباطی\n\nماژول | کاربرد\n\nHC-05 | ارتباط سریال بلوتوث؛ کنترل پروژه با موبایل سازگار\n\nESP8266 / ESP-01 | اتصال Wi‑Fi و شبکه\n\nNRF24L01 | تبادل داده بی‌سیم بین دستگاه‌ها\n\nRC522 RFID | خواندن کارت و تگ سازگار\n\nGPS NEO-6M | دریافت اطلاعات موقعیت جغرافیایی\n\nبرخی ماژول‌ها با منطق ۳٫۳ ولت کار می‌کنند؛ برای اتصال به Uno پنج‌ولتی ممکن است مبدل سطح منطقی لازم باشد.",
+      "images": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ESP-01.jpg",
+          "caption": "ماژول Wi‑Fi مدل ESP-01 مبتنی بر ESP8266 — عکس واقعی ماژول"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/NRF24l01_Nordic_Semiconductor_radio.JPG",
+          "caption": "ماژول فرستنده/گیرنده بی‌سیم NRF24L01 — عکس واقعی ماژول"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/RFID_module_RC522.jpg",
+          "caption": "ماژول RFID مدل RC522 مبتنی بر MFRC522 — عکس واقعی ماژول"
+        }
+      ]
     },
     {
       "number": 64,
@@ -519,17 +541,55 @@
     {
       "number": 67,
       "title": "بسته سنسورها و نمایشگرها",
-      "body": "بسته سنسورها و نمایشگرها\n\nگروه | قطعات پیشنهادی\n\nسنسورها | HC-SR04، DHT11، PIR، LDR، MQ-2، MPU6050، TCRT5000، سنسور صدا و باران\n\nنمایشگرها | LCD 16×2، مبدل I2C، OLED 0.96، سون‌سگمنت چهاررقمی، ماتریس MAX7219\n\nبرای شروع لازم نیست همه ماژول‌ها خریداری شوند. قطعات را مطابق پروژه‌های انتخاب‌شده و بودجه تهیه کنید."
+      "body": "بسته سنسورها و نمایشگرها\n\nگروه | قطعات پیشنهادی\n\nسنسورها | HC-SR04، DHT11، PIR، LDR، MQ-2، MPU6050، TCRT5000، سنسور صدا و باران\n\nنمایشگرها | LCD 16×2، مبدل I2C، OLED 0.96، سون‌سگمنت چهاررقمی، ماتریس MAX7219\n\nبرای شروع لازم نیست همه ماژول‌ها خریداری شوند. قطعات را مطابق پروژه‌های انتخاب‌شده و بودجه تهیه کنید.",
+      "images": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Dht11_term_and_humidity_sensor.jpg",
+          "caption": "ماژول حسگر دما و رطوبت DHT11 — عکس واقعی ماژول"
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/dd/HC_SR04_Ultrasonic_Module.jpg",
+          "caption": "ماژول فاصله‌سنج فراصوت HC-SR04 — عکس واقعی ماژول"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/LDResistor.jpg",
+          "caption": "حسگر نوری LDR (فتورزیستور) — عکس واقعی قطعه"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/GY-521_MPU-6050_Module_3_Axis_Gyroscope_%2B_Accelerometer_0487.jpg",
+          "caption": "ماژول شتاب‌سنج و ژیروسکوپ GY-521 مبتنی بر MPU6050 — عکس واقعی ماژول"
+        }
+      ]
     },
     {
       "number": 68,
       "title": "بسته ارتباطی، حرکتی و تغذیه",
-      "body": "بسته ارتباطی، حرکتی و تغذیه\n\nگروه | قطعات پیشنهادی\n\nارتباطی | HC-05، ESP-01، RC522، NRF24L01، GPS\n\nحرکتی | L298N، دو موتور DC گیربکس‌دار، چرخ و شاسی، SG90، 28BYJ-48 و ULN2003\n\nذخیره و زمان | ماژول SD، DS3231، EEPROM خارجی\n\nتغذیه و ابزار | آداپتور DC مناسب، جاباتری، مبدل DC-DC، مولتی‌متر، سیم‌چین، سیم‌لخت‌کن و هویه"
+      "body": "بسته ارتباطی، حرکتی و تغذیه\n\nگروه | قطعات پیشنهادی\n\nارتباطی | HC-05، ESP-01، RC522، NRF24L01، GPS\n\nحرکتی | L298N، دو موتور DC گیربکس‌دار، چرخ و شاسی، SG90، 28BYJ-48 و ULN2003\n\nذخیره و زمان | ماژول SD، DS3231، EEPROM خارجی\n\nتغذیه و ابزار | آداپتور DC مناسب، جاباتری، مبدل DC-DC، مولتی‌متر، سیم‌چین، سیم‌لخت‌کن و هویه",
+      "images": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ESP-01.jpg",
+          "caption": "ماژول Wi‑Fi مدل ESP-01 مبتنی بر ESP8266 — عکس واقعی ماژول"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/NRF24l01_Nordic_Semiconductor_radio.JPG",
+          "caption": "ماژول فرستنده/گیرنده بی‌سیم NRF24L01 — عکس واقعی ماژول"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/RFID_module_RC522.jpg",
+          "caption": "ماژول RFID مدل RC522 مبتنی بر MFRC522 — عکس واقعی ماژول"
+        }
+      ]
     },
     {
       "number": 69,
       "title": "۱۳. پروژه‌های پیشنهادی: ساده تا پیشرفته",
-      "body": "۱۳. پروژه‌های پیشنهادی: ساده تا پیشرفته\n\nسطح | پروژه | قطعات اصلی\n\nساده | چشمک‌زن و چراغ راهنمایی | Uno، LED و مقاومت\n\nساده | کنترل LED با کلید و پتانسیومتر | کلید، LED، پتانسیومتر\n\nساده | چراغ حساس به نور | LDR و LED\n\nمتوسط | دماسنج دیجیتال | DHT11 و LCD\n\nمتوسط | فاصله‌سنج دیجیتال | HC-SR04 و نمایشگر\n\nمتوسط | کنترل سرووموتور | SG90\n\nمتوسط | کنترل ربات با بلوتوث | HC-05 و درایور موتور\n\nپیشرفته | ربات مسیریاب یا مانع‌گریز | سنسور خط یا HC-SR04 و موتورها\n\nپیشرفته | قفل کارتی هوشمند | RC522 و سروو\n\nپیشرفته | ثبت داده و خانه هوشمند | سنسورها، SD و ارتباط بی‌سیم"
+      "body": "۱۳. پروژه‌های پیشنهادی: ساده تا پیشرفته\n\nسطح | پروژه | قطعات اصلی\n\nساده | چشمک‌زن و چراغ راهنمایی | Uno، LED و مقاومت\n\nساده | کنترل LED با کلید و پتانسیومتر | کلید، LED، پتانسیومتر\n\nساده | چراغ حساس به نور | LDR و LED\n\nمتوسط | دماسنج دیجیتال | DHT11 و LCD\n\nمتوسط | فاصله‌سنج دیجیتال | HC-SR04 و نمایشگر\n\nمتوسط | کنترل سرووموتور | SG90\n\nمتوسط | کنترل ربات با بلوتوث | HC-05 و درایور موتور\n\nپیشرفته | ربات مسیریاب یا مانع‌گریز | سنسور خط یا HC-SR04 و موتورها\n\nپیشرفته | قفل کارتی هوشمند | RC522 و سروو\n\nپیشرفته | ثبت داده و خانه هوشمند | سنسورها، SD و ارتباط بی‌سیم",
+      "images": [
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Micro_Servo_Motor_TowerPro_SG90_e_Acess%C3%B3rios.png",
+          "caption": "سرووموتور میکرو TowerPro SG90 — عکس واقعی سروو و متعلقات"
+        }
+      ]
     },
     {
       "number": 70,
