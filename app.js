@@ -3,6 +3,7 @@ const search=document.getElementById('searchInput');
 const dlg=document.getElementById('lessonDialog');
 let allSlides=[],groups=[],current=0;
 function technicalRef(n){
+ const resourceList=(items)=>'<div class="tech-reference"><strong>راهنماهای تکمیلی، نقشه اتصالات و دیتاشیت:</strong><ul>'+items.map(x=>'<li><a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a></li>').join('')+'</ul></div>';
  if(n===19)return '<p class="tech-reference"><a href="https://www.ti.com/product/SN74HC08" target="_blank" rel="noopener">مشخصات و دیتاشیت 74HC08 از Texas Instruments</a> · <a href="https://www.ti.com/product/SN74LS08" target="_blank" rel="noopener">مشخصات 74LS08</a> · <a href="https://www.ti.com/product/CD4077B" target="_blank" rel="noopener">مشخصات CD4077B (XNOR)</a></p>';
  if(n===20)return '<p class="tech-reference"><a href="https://www.ti.com/lit/ds/symlink/sn74hc08.pdf" target="_blank" rel="noopener">دیتاشیت رسمی SN74HC08؛ محدوده تغذیه ۲ تا ۶ ولت</a> · <a href="https://www.ti.com/product/SN74LS08" target="_blank" rel="noopener">دیتاشیت/مشخصات SN74LS08؛ تغذیه ۴٫۷۵ تا ۵٫۲۵ ولت</a></p>';
  if(n===25)return '<p class="tech-reference"><a href="https://www.ti.com/lit/ds/symlink/sn5476.pdf" target="_blank" rel="noopener">دیتاشیت رسمی SN74LS76A؛ پایه‌ها، جدول عملکرد و لبه کلاک</a></p>';
@@ -10,11 +11,72 @@ function technicalRef(n){
  if(n>=38&&n<=44)return '<p class="tech-reference"><a href="https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Uno R3 (PDF، منبع Arduino)</a></p>';
  if(n===36)return '<p class="tech-reference"><a href="https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf" target="_blank" rel="noopener">نقشه پایه‌های رسمی Arduino Mega 2560 (PDF)</a></p>';
  if(n===53)return '<p class="tech-reference"><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">مستندات رسمی و شماتیک سخت‌افزاری Arduino Uno R3</a></p>';
- if(n===61)return '<p class="tech-reference"><a href="assets/dht11-uno-wiring.svg" target="_blank">نقشه اتصال ماژول DHT11 به Uno</a> · <a href="assets/hcsr04-uno-wiring.svg" target="_blank">نقشه اتصال HC-SR04 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:Arduino_uno_dht11.jpg" target="_blank" rel="noopener">منبع عکس واقعی DHT11 متصل به Uno</a></p>'; 
- if(n===62)return '<p class="tech-reference"><a href="assets/lcd16x2-uno-wiring.svg" target="_blank">نقشه اتصال LCD 16×2 در حالت موازی</a> · <a href="https://commons.wikimedia.org/wiki/File:16x2_LCD_module_board.jpg" target="_blank" rel="noopener">منبع عکس LCD 16×2</a></p>'; 
- if(n===67)return '<p class="tech-reference"><a href="assets/hcsr04-uno-wiring.svg" target="_blank">نقشه اتصال HC-SR04 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg" target="_blank" rel="noopener">منبع عکس واقعی HC-SR04</a></p>'; 
- if(n===64)return '<p class="tech-reference"><a href="assets/sg90-uno-wiring.svg" target="_blank">نقشه اتصال سروو SG90 به Uno</a> · <a href="https://commons.wikimedia.org/wiki/File:Micro_Servo_Motor_TowerPro_SG90_e_Acess%C3%B3rios.png" target="_blank" rel="noopener">منبع عکس واقعی سروو SG90</a></p>'; 
- if(n===68)return '<p class="tech-reference"><a href="assets/l298n-uno-wiring.svg" target="_blank">نقشه اتصال درایور L298N و دو موتور DC</a> · <a href="https://commons.wikimedia.org/wiki/File:Dosmotorsl298n.jpg" target="_blank" rel="noopener">نمونه شماتیک مرجع در Wikimedia Commons</a></p>';
+ if(n===61||n===67)return resourceList([
+  ['DHT11 و DHT22 — عکس، پایه‌بندی و اتصال به Arduino؛ Adafruit','https://learn.adafruit.com/dht/connecting-to-a-dhtxx-sensor'],
+  ['DHT11/DHT22 — آموزش سیم‌کشی و کد Arduino؛ Last Minute Engineers','https://lastminuteengineers.com/dht11-dht22-arduino-tutorial/'],
+  ['HC-SR04 — شماتیک اتصال، جدول سیم‌کشی و کد؛ Random Nerd Tutorials','https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/'],
+  ['HC-SR04 — دیتاشیت و مشخصات فنی؛ SparkFun','https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html'],
+  ['PIR — نقشه اتصال و مثال Arduino؛ Adafruit','https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor'],
+  ['MQ-2 — دیتاشیت رسمی حسگر و مدار پایه؛ Winsen (PDF)','https://www.winsen-sensor.com/d/files/newpdf/mq-2-%28ver1_6%29---manual.pdf'],
+  ['MPU6050 — اتصال I2C، نصب کتابخانه و مثال Arduino؛ Adafruit','https://learn.adafruit.com/mpu6050-6-dof-accelerometer-and-gyro/arduino'],
+  ['TCRT5000 / KY-033 — پایه‌ها و راهنمای دنبال‌کردن خط؛ Michael Schoeffler','https://mschoeffler.com/2017/11/27/arduino-tutorial-ir-distance-line-tracing-line-tracking-sensor-mh-sensor-series-ky-033-tcrt5000/'],
+  ['ماژول تشخیص صدا KY-038 — پایه‌ها و اتصال به Arduino؛ ArduWiki','https://arduwiki.com/wiki/Microphone_Sound_Sensor%28KY-038%29']
+ ]);
+ if(n===62)return resourceList([
+  ['LCD 16×2 — شماتیک، پایه‌ها و کتابخانه LiquidCrystal؛ مستندات رسمی Arduino','https://docs.arduino.cc/learn/electronics/lcd-displays'],
+  ['LCD با مبدل I2C — نقشه اتصال و راه‌اندازی؛ Adafruit','https://learn.adafruit.com/i2c-spi-lcd-backpack/arduino-i2c-use'],
+  ['OLED SSD1306 — سیم‌کشی I2C و مثال Arduino؛ Adafruit','https://learn.adafruit.com/monochrome-oled-breakouts/wiring-128x32-i2c-display'],
+  ['OLED 0.96 اینچ SSD1306 — راهنمای اتصال و پروژه؛ Random Nerd Tutorials','https://randomnerdtutorials.com/guide-for-oled-display-with-arduino/'],
+  ['ماتریس LED با MAX7219 — نقشه اتصال و کد نمونه؛ MakerGuides','https://www.makerguides.com/max7219-led-dot-matrix-display-arduino-tutorial/'],
+  ['نمایشگر چهاررقمی TM1637 — پایه‌ها و اتصال به Uno؛ Michael Schoeffler','https://mschoeffler.com/2021/04/28/tutorial-arduino-catalex-4-digit-display-v1-0-tm1637/'],
+  ['نمایشگر TFT با ST7735 — سیم‌کشی SPI و راه‌اندازی؛ Adafruit','https://learn.adafruit.com/1-8-tft-display/breakout-wiring-and-test']
+ ]);
+ if(n===63||n===68)return resourceList([
+  ['HC-05 — نقشه اتصال TX/RX، تقسیم ولتاژ و راه‌اندازی؛ CAROBOT','https://learn.carobot.ca/guide/bluetooth-module'],
+  ['ESP-01 / ESP8266 — نقشه پایه‌ها و نسخه‌های سخت‌افزاری؛ مستندات جامعه ESP8266','https://github.com/esp8266/esp8266-wiki/wiki/Hardware_versions'],
+  ['ESP-01 — پایه‌بندی، تغذیه ۳٫۳ ولت و اتصال سریال؛ SunFounder (PDF)','https://docs.sunfounder.com/_/downloads/sf-components/en/latest/pdf/'],
+  ['NRF24L01 — پایه‌ها، SPI و نقشه اتصال Uno/Mega (PDF)','https://arduino.ah-oui.org/user_docs/dos11/NRF24L01-tutorial.pdf'],
+  ['RC522 / MFRC522 — جدول پایه‌های SPI برای Uno و Mega؛ کتابخانه MFRC522','https://github.com/MajenkoLibraries/MFRC522'],
+  ['RC522 — توضیح پایه‌ها و هشدار سطح منطقی ۳٫۳ ولت؛ راهنمای اتصال','https://github.com/playfultechnology/arduino-rfid-MFRC522'],
+  ['GPS NEO-6M — نقشه پایه‌ها و اتصال UART به Arduino؛ Last Minute Engineers','https://lastminuteengineers.com/neo6m-gps-arduino-tutorial/']
+ ]);
+ if(n===64||n===69)return resourceList([
+  ['L298N — نقشه پایه‌ها، سیم‌کشی دو موتور و کنترل PWM؛ ویدئوی DroneBot Workshop','https://www.youtube.com/watch?v=dyjo_ggEtVU'],
+  ['L298 — دیتاشیت رسمی درایور پل H؛ STMicroelectronics (PDF)','https://www.st.com/resource/en/datasheet/l298.pdf'],
+  ['SG90 — نقشه اتصال سروو به Arduino؛ شماتیک آموزشی همین سایت','assets/sg90-uno-wiring.svg'],
+  ['PCA9685 — پایه‌ها، تغذیه جداگانه سرووها و اتصال I2C؛ Adafruit','https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts'],
+  ['PCA9685 — راهنمای کامل اتصال به Arduino؛ Adafruit','https://learn.adafruit.com/16-channel-pwm-servo-driver/hooking-it-up'],
+  ['28BYJ-48 همراه ULN2003 — شماتیک، پایه‌ها و اتصال به Arduino؛ MakerGuides','https://www.makerguides.com/28byj-48-stepper-motor-arduino-tutorial/'],
+  ['ULN2003A — دیتاشیت رسمی درایور؛ Texas Instruments (PDF)','https://www.ti.com/lit/ds/symlink/uln2003a.pdf']
+ ]);
+ if(n===65)return resourceList([
+  ['Micro SD — مستندات کتابخانه SD برای Arduino','https://docs.arduino.cc/libraries/sd/'],
+  ['DS3231 — راهنمای اتصال I2C، پایه‌های SDA/SCL و نمونه کد؛ Random Nerd Tutorials','https://randomnerdtutorials.com/guide-for-real-time-clock-rtc-module-with-arduino-ds1307-and-ds3231/'],
+  ['DS3231 — مشخصات و دیتاشیت تراشه؛ Analog Devices','https://www.analog.com/en/products/ds3231.html'],
+  ['EEPROM داخلی Arduino — راهنمای کتابخانه و مثال‌ها','https://docs.arduino.cc/learn/built-in-libraries/eeprom/']
+ ]);
+ if(n===66)return resourceList([
+  ['Arduino Uno R3 — مستندات رسمی، مشخصات و نقشه پایه‌ها','https://docs.arduino.cc/hardware/uno-rev3/'],
+  ['بردبورد و مدارهای آموزشی — راهنمای شروع Arduino','https://docs.arduino.cc/'],
+  ['مستندات رسمی کتابخانه‌های Arduino برای قطعات و ماژول‌ها','https://docs.arduino.cc/libraries/']
+ ]);
+ if(n===68)return resourceList([
+  ['L298N — راهنمای اتصال موتور و کنترل سرعت؛ DroneBot Workshop','https://www.youtube.com/watch?v=dyjo_ggEtVU'],
+  ['28BYJ-48 و ULN2003 — نقشه سیم‌کشی و جدول پایه‌ها؛ MakerGuides','https://www.makerguides.com/28byj-48-stepper-motor-arduino-tutorial/'],
+  ['PCA9685 — راهنمای سیم‌کشی سرووها و I2C؛ Adafruit','https://learn.adafruit.com/16-channel-pwm-servo-driver/hooking-it-up'],
+  ['HC-05 — راهنمای اتصالات سریال و تقسیم ولتاژ؛ CAROBOT','https://learn.carobot.ca/guide/bluetooth-module'],
+  ['ESP-01 — نقشه پایه‌ها و الزامات تغذیه ۳٫۳ ولت','https://github.com/esp8266/esp8266-wiki/wiki/Hardware_versions'],
+  ['RC522 — جدول اتصالات SPI و نکات ولتاژ؛ MFRC522','https://github.com/playfultechnology/arduino-rfid-MFRC522']
+ ]);
+ if(n===69)return resourceList([
+  ['LDR — آموزش حسگر نوری و مدار تقسیم ولتاژ در Arduino؛ جست‌وجوی آموزشی عمومی','https://docs.arduino.cc/'],
+  ['DHT11 و LCD — راهنمای سنجش دما و نمایش داده','https://learn.adafruit.com/dht/using-a-dhtxx-sensor-with-arduino'],
+  ['HC-SR04 — پروژه فاصله‌سنج با نقشه اتصال و کد','https://projecthub.arduino.cc/Isaac100/7cabe1ec-70a7-4bf8-a239-325b49b53cd4'],
+  ['SG90 — نقشه اتصال سروو','assets/sg90-uno-wiring.svg'],
+  ['RC522 — راهنمای اتصال RFID از طریق SPI','https://github.com/playfultechnology/arduino-rfid-MFRC522'],
+  ['GPS NEO-6M — اتصال سریال و خواندن مختصات','https://lastminuteengineers.com/neo6m-gps-arduino-tutorial/'],
+  ['DS3231 — اتصال ساعت RTC از طریق I2C','https://randomnerdtutorials.com/guide-for-real-time-clock-rtc-module-with-arduino-ds1307-and-ds3231/']
+ ]);
  return '';
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
