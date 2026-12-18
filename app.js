@@ -14,7 +14,7 @@ const photo={
 const artBySlide={
  1:'uno',2:'workbench.svg',3:'uno',4:'software-flow.svg',5:'projects.svg',6:'projects.svg',
  7:'uno',8:'uno',9:'mega',10:'nano',
- 11:'uno',12:'uno',13:'unoDiagram',14:'unoDiagram',15:'unoDiagram',16:'unoDiagram',17:'unoDiagram',18:'memory.svg',19:'memory.svg',20:'uno',
+ 11:'uno',12:'uno',13:'uno-pinout-summary.svg',14:'uno-pinout-summary.svg',15:'uno-pinout-summary.svg',16:'uno-pinout-summary.svg',17:'uno-pinout-summary.svg',18:'memory.svg',19:'memory.svg',20:'uno',
  21:'breadboard',22:'breadboard',23:'led',24:'power.svg',25:'safety.svg',26:'uno-led-schematic.svg',
  27:'software-flow.svg',28:'software-flow.svg',29:'software-flow.svg',30:'software-flow.svg',31:'software-flow.svg',32:'software-flow.svg',33:'software-flow.svg',
  34:'ultrasonic',35:'modules.svg',36:'modules.svg',37:'modules.svg',38:'modules.svg',39:'modules.svg',40:'sensors.svg',41:'modules.svg',42:'projects.svg',43:'projects.svg',44:'safety.svg',45:'memory.svg',46:'projects.svg',47:'projects.svg',48:'workbench.svg'
