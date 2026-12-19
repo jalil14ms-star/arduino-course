@@ -748,7 +748,11 @@
       "images": [
         {
           "src": "assets/project-traffic-light.svg",
-          "caption": "نمای کلی پروژه اول؛ پنج مرحله کنترل LED با Arduino Uno"
+          "caption": "شماتیک اختصاصی پروژه؛ نمونه واقعی پروژه چراغ سه‌رنگ Arduino؛ عکس نمونه عملی است و شماره پایه‌ها و آرایش مدار با شماتیک آموزشی این دوره یکسان نیست."
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Arduino_semaforo_no-breadboard.jpg",
+          "caption": "نمونه واقعی پروژه چراغ سه‌رنگ Arduino؛ عکس نمونه عملی است و شماره پایه‌ها و آرایش مدار با شماتیک آموزشی این دوره یکسان نیست."
         }
       ]
     },
@@ -759,7 +763,11 @@
       "images": [
         {
           "src": "assets/project-led-static.svg",
-          "caption": "شماتیک اختصاصی مرحله ۱؛ اتصال یک LED و مقاومت سری به پایه D8 و GND"
+          "caption": "شماتیک اختصاصی پروژه؛ عکس واقعی Arduino Uno و LED روشن روی بردبورد؛ برای مشاهده مونتاژ عملی، نه مرجع شماره پایه‌ها."
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/6/68/Arduino_uno_led_on.jpg",
+          "caption": "عکس واقعی Arduino Uno و LED روشن روی بردبورد؛ برای مشاهده مونتاژ عملی، نه مرجع شماره پایه‌ها."
         }
       ]
     },
@@ -770,7 +778,11 @@
       "images": [
         {
           "src": "assets/project-led-blink.svg",
-          "caption": "شماتیک مرحله ۲؛ همان مدار LED تک‌کاناله برای اجرای چشمک‌زن"
+          "caption": "شماتیک اختصاصی پروژه؛ عکس واقعی مدار Arduino و LED روی بردبورد که با برنامه Blink آزمایش شده است."
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/2/2b/20140922_122126_resized.jpg",
+          "caption": "عکس واقعی مدار Arduino و LED روی بردبورد که با برنامه Blink آزمایش شده است."
         }
       ]
     },
@@ -781,7 +793,11 @@
       "images": [
         {
           "src": "assets/project-two-leds.svg",
-          "caption": "شماتیک اختصاصی مرحله ۳؛ دو LED با دو مقاومت مستقل روی D8 و D9"
+          "caption": "شماتیک اختصاصی پروژه؛ نمای بردبورد دو LED برای بررسی آرایش قطعات؛ این تصویر عکس واقعی نیست و به‌عنوان نمای چیدمان تکمیلی آمده است."
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Working-with-2-LEDs.jpg",
+          "caption": "نمای بردبورد دو LED برای بررسی آرایش قطعات؛ این تصویر عکس واقعی نیست و به‌عنوان نمای چیدمان تکمیلی آمده است."
         }
       ]
     },
@@ -792,7 +808,11 @@
       "images": [
         {
           "src": "assets/project-traffic-light.svg",
-          "caption": "شماتیک اختصاصی مرحله ۴؛ چراغ قرمز، زرد و سبز با مقاومت‌های مستقل"
+          "caption": "شماتیک اختصاصی پروژه؛ عکس واقعی نمونه چراغ سه‌رنگ Arduino؛ اتصال این نمونه با پایه‌های پروژه ما متفاوت است، برای سیم‌کشی از SVG اختصاصی همین درس استفاده کنید."
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Arduino_semaforo_no-breadboard.jpg",
+          "caption": "عکس واقعی نمونه چراغ سه‌رنگ Arduino؛ اتصال این نمونه با پایه‌های پروژه ما متفاوت است، برای سیم‌کشی از SVG اختصاصی همین درس استفاده کنید."
         }
       ]
     },
@@ -803,7 +823,11 @@
       "images": [
         {
           "src": "assets/project-led-button.svg",
-          "caption": "شماتیک اختصاصی مرحله ۵؛ LED روی D8 و کلید فشاری بین D2 و GND با INPUT_PULLUP"
+          "caption": "شماتیک اختصاصی پروژه؛ عکس واقعی نمای نزدیک کلید فشاری روی یک برد Arduino قدیمی؛ فقط برای شناخت قطعه است و مدار کامل کلید و LED در شماتیک اختصاصی نشان داده شده است."
+        },
+        {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Arduino_push_button-1.jpg",
+          "caption": "عکس واقعی نمای نزدیک کلید فشاری روی یک برد Arduino قدیمی؛ فقط برای شناخت قطعه است و مدار کامل کلید و LED در شماتیک اختصاصی نشان داده شده است."
         }
       ]
     },
