@@ -150,17 +150,24 @@ function art(n){const k=artBySlide[n];return photo[k]||'assets/'+(k||'workbench.
 function isPhoto(n){return !!photo[artBySlide[n]];}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(list){
- grid.innerHTML='';
- document.getElementById('emptyState').hidden=!!list.length;
- list.forEach(g=>{
+ const lessonGrid=document.getElementById('chapterGrid');
+ const projectGrid=document.getElementById('projectGrid');
+ lessonGrid.innerHTML='';projectGrid.innerHTML='';
+ const lessons=list.filter(g=>!g.title.includes('پروژه'));
+ const projects=list.filter(g=>g.title.includes('پروژه'));
+ document.getElementById('emptyState').hidden=!!lessons.length;
+ document.getElementById('projectEmpty').hidden=!!projects.length;
+ function card(g,isProject){
   const first=allSlides.find(s=>s.number===g.start);
-  const card=document.createElement('article');
-  card.className='chapter-card';card.tabIndex=0;
-  card.innerHTML=`<img class="chapter-art" src="${art(g.start)}" alt="شماتیک آموزشی ${esc(g.title)}" loading="lazy"><div class="chapter-content"><small>اسلایدهای ${g.start} تا ${g.end}</small><h3>${esc(g.title)}</h3><p>${esc((first?.body||'').replace(/\n/g,' ').slice(0,155))}</p><span class="card-link">مطالعه این فصل ←</span></div>`;
-  card.addEventListener('click',()=>openLesson(g.start));
-  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLesson(g.start)}});
-  grid.appendChild(card);
- });
+  const el=document.createElement(isProject?'article':'article');
+  el.className=isProject?'project-card':'chapter-card';el.tabIndex=0;
+  const image=art(g.start);
+  el.innerHTML=isProject?'<img src="'+esc(image)+'" alt="تصویر '+esc(g.title)+'" loading="lazy"><div><h3>'+esc(g.title)+'</h3><p>بخش‌های '+g.start+' تا '+g.end+'</p><span class="card-link">ورود به پروژه ←</span></div>':'<img class="chapter-art" src="'+esc(image)+'" alt="تصویر آموزشی '+esc(g.title)+'" loading="lazy"><div class="chapter-content"><small>بخش‌های '+g.start+' تا '+g.end+'</small><h3>'+esc(g.title)+'</h3><p>'+esc((first?.body||'').replace(/\\n/g,' ').slice(0,135))+'</p><span class="card-link">مطالعه این درس ←</span></div>';
+  el.addEventListener('click',()=>openLesson(g.start));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLesson(g.start)}});
+  (isProject?projectGrid:lessonGrid).appendChild(el);
+ }
+ lessons.forEach(g=>card(g,false));projects.forEach(g=>card(g,true));
 }
 function renderBody(raw){
  const lines=raw.split('\n').map(x=>x.trim()).filter(Boolean);
