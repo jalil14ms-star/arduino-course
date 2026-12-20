@@ -72,16 +72,16 @@ function simulateOnce(){
  const code=$("code").value;
  if(!code.trim()){$("runStatus").textContent="کدی برای اجرا وجود ندارد.";return}
  // پشتیبانی آموزشی از digitalRead برای کلید فعال با صفر
- if(/digitalRead\\s*\\(\\s*2\\s*\\)/.test(code)&&/if\\s*\\(/.test(code)){
+ if(/digitalRead\s*\(\s*2\s*\)/.test(code)&&/if\s*\(/.test(code)){
    const b=buttons.find(x=>x.pin===2);
    const pressed=!!(b&&b.connected&&b.pressed);
-   const lowCondition=/digitalRead\\s*\\(\\s*2\\s*\\)\\s*==\\s*LOW/.test(code);
-   const highCondition=/digitalRead\\s*\\(\\s*2\\s*\\)\\s*==\\s*HIGH/.test(code);
+   const lowCondition=/digitalRead\s*\(\s*2\s*\)\s*==\s*LOW/.test(code);
+   const highCondition=/digitalRead\s*\(\s*2\s*\)\s*==\s*HIGH/.test(code);
    const shouldOn=lowCondition?pressed:highCondition?!pressed:pressed;
-   const target=+(code.match(/digitalWrite\\s*\\(\\s*(\\d+)\\s*,/ )||[])[1]||8;
+   const target=+(code.match(/digitalWrite\s*\(\s*(\d+)\s*,/ )||[])[1]||8;
    ledState[target]=shouldOn;
  } else {
-   const ops=[...code.matchAll(/digitalWrite\\s*\\(\\s*(\\d+)\\s*,\\s*(HIGH|LOW)\\s*\\)|delay\\s*\\(\\s*(\\d+)\\s*\\)|analogWrite\\s*\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*\\)/g)];
+   const ops=[...code.matchAll(/digitalWrite\s*\(\s*(\d+)\s*,\s*(HIGH|LOW)\s*\)|delay\s*\(\s*(\d+)\s*\)|analogWrite\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)/g)];
    if(!ops.length){$("runStatus").textContent="دستور قابل شبیه‌سازی پیدا نشد. فعلاً از pinMode، digitalWrite، delay، digitalRead و analogWrite در الگوهای ساده استفاده کنید.";stop();return}
    let foundDelay=false,executed=false;
    while(phase<ops.length){
