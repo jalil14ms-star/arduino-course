@@ -6,27 +6,34 @@ const projects = {
 103:{name:"مرحله ۳ · دو LED متناوب",code:"void setup(){ pinMode(8,OUTPUT); pinMode(9,OUTPUT); }\nvoid loop(){ digitalWrite(8,HIGH); digitalWrite(9,LOW); delay(1000); digitalWrite(8,LOW); digitalWrite(9,HIGH); delay(1000); }",leds:[8,9],buttons:[]},
 104:{name:"مرحله ۴ · چراغ راهنمایی",code:"void setup(){ pinMode(8,OUTPUT); pinMode(9,OUTPUT); pinMode(10,OUTPUT); }\nvoid loop(){ digitalWrite(8,LOW); digitalWrite(9,LOW); digitalWrite(10,HIGH); delay(5000); digitalWrite(10,LOW); digitalWrite(9,HIGH); delay(2000); digitalWrite(9,LOW); digitalWrite(8,HIGH); delay(5000); }",leds:[8,9,10],buttons:[]},
 105:{name:"مرحله ۵ · کنترل LED با کلید",code:"void setup(){ pinMode(8,OUTPUT); pinMode(2,INPUT_PULLUP); }\nvoid loop(){ if(digitalRead(2)==LOW){ digitalWrite(8,HIGH); } else { digitalWrite(8,LOW); } }",leds:[8],buttons:[2]},
-106:{name:"پروژه آزمایشی · چهار LED با دو کلید",code:"// کنترل چهار LED با دو کلید فشاری\nconst int leds[] = {8, 9, 10, 11};\nconst int buttonSelect = 2;\nconst int buttonToggle = 3;\nint selectedLED = 0;\nbool ledState[4] = {false, false, false, false};\nbool lastSelectState = HIGH;\nbool lastToggleState = HIGH;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    pinMode(leds[i], OUTPUT);\n    digitalWrite(leds[i], LOW);\n  }\n  pinMode(buttonSelect, INPUT_PULLUP);\n  pinMode(buttonToggle, INPUT_PULLUP);\n}\n\nvoid loop() {\n  bool selectState = digitalRead(buttonSelect);\n  bool toggleState = digitalRead(buttonToggle);\n  if (lastSelectState == HIGH && selectState == LOW) {\n    selectedLED++;\n    if (selectedLED >= 4) selectedLED = 0;\n    delay(30);\n  }\n  if (lastToggleState == HIGH && toggleState == LOW) {\n    ledState[selectedLED] = !ledState[selectedLED];\n    digitalWrite(leds[selectedLED], ledState[selectedLED] ? HIGH : LOW);\n    delay(30);\n  }\n  lastSelectState = selectState;\n  lastToggleState = toggleState;\n}",leds:[8,9,10,11],buttons:[2,3]}
+106:{name:"پروژه آزمایشی · چهار LED با دو کلید",code:"// کنترل چهار LED با دو کلید فشاری\nconst int leds[] = {8, 9, 10, 11};\nconst int buttonSelect = 2;\nconst int buttonToggle = 3;\nint selectedLED = 0;\nbool ledState[4] = {false, false, false, false};\nbool lastSelectState = HIGH;\nbool lastToggleState = HIGH;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    pinMode(leds[i], OUTPUT);\n    digitalWrite(leds[i], LOW);\n  }\n  pinMode(buttonSelect, INPUT_PULLUP);\n  pinMode(buttonToggle, INPUT_PULLUP);\n}\n\nvoid loop() {\n  bool selectState = digitalRead(buttonSelect);\n  bool toggleState = digitalRead(buttonToggle);\n  if (lastSelectState == HIGH && selectState == LOW) {\n    selectedLED++;\n    if (selectedLED >= 4) selectedLED = 0;\n    delay(30);\n  }\n  if (lastToggleState == HIGH && toggleState == LOW) {\n    ledState[selectedLED] = !ledState[selectedLED];\n    digitalWrite(leds[selectedLED], ledState[selectedLED] ? HIGH : LOW);\n    delay(30);\n  }\n  lastSelectState = selectState;\n  lastToggleState = toggleState;\n}",leds:[8,9,10,11],buttons:[2,3]},
+107:{name:"پروژه ۷ · کنترل نور LED با پتانسیومتر",code:"// کنترل شدت نور LED با پتانسیومتر\nconst int potPin = A0;\nconst int ledPin = 5;\nint sensorValue = 0;\nint brightness = 0;\n\nvoid setup() {\n  pinMode(potPin, INPUT);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  sensorValue = analogRead(potPin);\n  brightness = (sensorValue * 255) / 1023;\n  analogWrite(ledPin, brightness);\n  delay(20);\n}",leds:[5],buttons:[]}
 };
 const DIGITAL_PINS=[2,3,4,5,6,7,8,9,10,11,12,13];
 let currentProject=101,runTimer=null,active=false,compiled=null,loopGenerator=null;
 let ledDevices=[8,9,10,11].map((pin,i)=>({id:i+1,pin,connected:true}));
-let buttons=[],pinModes=new Map(),pinValues=new Map(),analogValues=[512,0,0,0,0,0],pwmValue=128;
+let buttons=[],pinModes=new Map(),pinValues=new Map(),pwmOutputs=new Map(),analogValues=[512,0,0,0,0,0],pwmValue=128;
 function log(s){$("serial").textContent+="\n"+s;$("serial").scrollTop=$("serial").scrollHeight;}
 function stop(){if(runTimer)clearTimeout(runTimer);runTimer=null;active=false;$("runState").textContent="متوقف";}
 function renderPinOptions(el,selected){el.innerHTML="";DIGITAL_PINS.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent="D"+p;o.selected=p===selected;el.append(o);});}
+function updateLedCard(d,card){
+ const dot=card.querySelector(".led-dot"),state=card.querySelector(".led-state");if(!dot||!state)return;
+ const pwm=pwmOutputs.has(d.pin)?pwmOutputs.get(d.pin):((pinValues.get(d.pin)||0)?255:0),lit=d.connected&&pwm>0;
+ dot.classList.toggle("on",lit);dot.style.opacity=String(lit?Math.max(0.08,pwm/255):1);dot.style.filter=lit?"brightness("+Math.max(0.25,pwm/255)+")":"none";dot.style.boxShadow=lit?"0 0 "+Math.round(18*pwm/255)+"px rgba(255,220,80,"+(pwm/255)+")":"none";
+ state.textContent=!d.connected?"قطع اتصال":(pwm>0?"روشن · شدت "+pwm+"/255":"خاموش");
+}
 function renderLeds(){
  const wrap=$("leds");wrap.innerHTML="";
  ledDevices.forEach(d=>{
-  const card=document.createElement("div");card.className="led-card";
+  const card=document.createElement("div");card.className="led-card";card.dataset.ledId=String(d.id);
   const title=document.createElement("small");title.textContent="LED "+d.id;
-  const dot=document.createElement("span");dot.className="led-dot"+(d.connected&&pinValues.get(d.pin)===1?" on":"");
-  const state=document.createElement("div");state.textContent=d.connected?(pinValues.get(d.pin)===1?"روشن":"خاموش"):"قطع اتصال";
+  const dot=document.createElement("span");dot.className="led-dot";
+  const state=document.createElement("div");state.className="led-state";
   const pinText=document.createElement("small");pinText.className="connection-label";pinText.textContent="اتصال به پایه D"+d.pin;
   const select=document.createElement("select");select.setAttribute("aria-label","پایه اتصال LED "+d.id);renderPinOptions(select,d.pin);
   select.onchange=()=>{d.pin=Number(select.value);renderAll();stop();$("runStatus").textContent="پایه LED تغییر کرد؛ برای اجرای دوباره برنامه، اجرا را بزنید.";};
   const toggle=document.createElement("button");toggle.textContent=d.connected?"قطع اتصال":"اتصال LED";toggle.onclick=()=>{d.connected=!d.connected;renderAll();};
-  card.append(title,dot,state,pinText,select,toggle);wrap.append(card);
+  card.append(title,dot,state,pinText,select,toggle);wrap.append(card);updateLedCard(d,card);
  });
 }
 function renderInputs(){
@@ -49,16 +56,16 @@ function renderInputs(){
 function renderPins(){
  const body=$("pinTable");body.innerHTML="";
  for(let p=2;p<=13;p++){
-  const mode=pinModes.get(p)||"INPUT",value=pinValues.has(p)?(pinValues.get(p)?"HIGH":"LOW"):"—",parts=[];
+  const mode=pinModes.get(p)||"INPUT",value=pwmOutputs.has(p)?("PWM "+pwmOutputs.get(p)+"/255"):(pinValues.has(p)?(pinValues.get(p)?"HIGH":"LOW"):"—"),parts=[];
   ledDevices.filter(x=>x.connected&&x.pin===p).forEach(x=>parts.push("LED "+x.id));
   buttons.filter(x=>x.connected&&x.pin===p).forEach(x=>parts.push("کلید "+(buttons.indexOf(x)+1)));
   const tr=document.createElement("tr");tr.innerHTML="<td>D"+p+"</td><td>"+mode+"</td><td>"+value+"</td><td>"+(parts.length?parts.join("، "):"بدون اتصال")+"</td>";body.append(tr);
  }
 }
-function paintDisplays(){const first=ledDevices[0],on=!!(first&&first.connected&&pinValues.get(first.pin)===1);$("lcd").textContent="ARDUINO LAB\nLED 1: "+(on?"ON":"OFF");$("oled").textContent="D"+(first?first.pin:"—")+" "+(on?"HIGH":"LOW")+"\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · LED1: "+(on?"ON":"OFF");$("matrix").textContent=on?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦";}
+function paintDisplays(){const first=ledDevices[0],level=first?(pwmOutputs.has(first.pin)?pwmOutputs.get(first.pin):((pinValues.get(first.pin)||0)?255:0)):0,on=!!(first&&first.connected&&level>0);$("lcd").textContent="ARDUINO LAB\nLED 1: "+(on?"ON":"OFF");$("oled").textContent="D"+(first?first.pin:"—")+" PWM "+level+"\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · PWM: "+level+"/255";$("matrix").textContent=on?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦";}
 function renderAll(){renderLeds();renderInputs();renderPins();paintDisplays();}
-function renderOutputs(){renderLeds();renderPins();paintDisplays();}
-function resetOutputs(){pinModes=new Map();pinValues=new Map();DIGITAL_PINS.forEach(p=>pinValues.set(p,0));renderAll();}
+function renderOutputs(){const wrap=$("leds");ledDevices.forEach(d=>{const card=Array.from(wrap.children).find(x=>Number(x.dataset.ledId)===d.id);if(card)updateLedCard(d,card);});renderPins();paintDisplays();}
+function resetOutputs(){pinModes=new Map();pinValues=new Map();pwmOutputs=new Map();DIGITAL_PINS.forEach(p=>pinValues.set(p,0));renderAll();}
 
 function tokenize(src){
  const out=[],re=/\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|\d+(?:\.\d+)?|[A-Za-z_]\w*|==|!=|<=|>=|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|./gy;let m;
@@ -119,7 +126,7 @@ function makeRuntime(program){
  function ref(n){if(n.k==="id")return {get:()=>env.get(n.name),set:v=>env.set(n.name,v)};if(n.k==="index"){const a=ev(n.base),i=Number(ev(n.index));return {get:()=>a[i],set:v=>a[i]=v};}throw Error("سمت چپ انتساب باید متغیر باشد.");}
  function ev(n){
   if(!n)return 0;if(n.k==="lit")return n.v;
-  if(n.k==="id"){const c={HIGH:1,LOW:0,OUTPUT:"OUTPUT",INPUT:"INPUT",INPUT_PULLUP:"INPUT_PULLUP"};if(Object.prototype.hasOwnProperty.call(c,n.name))return c[n.name];if(!env.has(n.name))throw Error("متغیر "+n.name+" تعریف نشده است.");return env.get(n.name);}
+  if(n.k==="id"){const c={HIGH:1,LOW:0,OUTPUT:"OUTPUT",INPUT:"INPUT",INPUT_PULLUP:"INPUT_PULLUP",A0:14,A1:15,A2:16,A3:17,A4:18,A5:19};if(Object.prototype.hasOwnProperty.call(c,n.name))return c[n.name];if(!env.has(n.name))throw Error("متغیر "+n.name+" تعریف نشده است.");return env.get(n.name);}
   if(n.k==="index")return ev(n.base)[Number(ev(n.index))];
   if(n.k==="unary"){if(n.op==="!")return !ev(n.v);if(n.op==="-")return -ev(n.v);if(n.op==="+")return +ev(n.v);const r=ref(n.v),v=Number(r.get())+(n.op==="++"?1:-1);r.set(v);return v;}
   if(n.k==="post"){const r=ref(n.v),v=Number(r.get());r.set(v+(n.op==="++"?1:-1));return v;}
@@ -134,8 +141,8 @@ function makeRuntime(program){
    if(name==="pinMode"){pinModes.set(pin,String(args[1]));return 0;}
    if(name==="digitalRead"){const b=buttons.find(x=>x.connected&&x.pin===pin);return b?(b.pressed?0:1):1;}
    if(name==="digitalWrite"){pinValues.set(pin,args[1]?1:0);renderOutputs();return 0;}
-   if(name==="analogRead")return analogValues[pin]||0;
-   if(name==="analogWrite"){pwmValue=Math.max(0,Math.min(255,Number(args[1])));return 0;}
+   if(name==="analogRead"){const channel=pin>=14&&pin<=19?pin-14:pin;return analogValues[channel]||0;}
+   if(name==="analogWrite"){const value=Math.max(0,Math.min(255,Number(args[1])));pwmOutputs.set(pin,value);pwmValue=value;if($("pwm"))$("pwm").value=String(value);if($("pwmValue"))$("pwmValue").textContent=value+" / 255";if($("pwmDuty"))$("pwmDuty").textContent="Duty cycle: "+Math.round(value/255*100)+"%";renderOutputs();return 0;}
    if(name==="Serial.begin")return 0;
    if(name==="Serial.print"||name==="Serial.println"){log(args.map(String).join(" "));return 0;}
    throw Error("تابع "+name+" پشتیبانی نمی‌شود.");
@@ -182,5 +189,5 @@ $("clearSerial").onclick=()=>$("serial").textContent="";
 $("sendSerial").onclick=()=>{const v=$("serialInput").value;if(v){log("> "+v);$("serialInput").value="";}};
 $("pinGrid").innerHTML=["D13","D12","D11","D10","D9","D8","D7","D6","D5","D4","D3","D2","A0","A1","A2","A3","A4","A5"].map(x=>'<span class="pin">'+x+'</span>').join("");
 function renderAnalog(){ $("analogs").innerHTML="";analogValues.forEach((v,i)=>{const e=document.createElement("div");e.className="analog-item";e.innerHTML='<div class="analog-top"><label for="a'+i+'">A'+i+'</label><strong id="av'+i+'">'+v+'</strong></div><input id="a'+i+'" type="range" min="0" max="1023" value="'+v+'"><small>مقدار ورودی نمایشی ADC</small>';e.querySelector("input").oninput=x=>{analogValues[i]=Number(x.target.value);$("av"+i).textContent=x.target.value;};$("analogs").append(e);});}
-function renderPwm(){$("pwms").innerHTML='<div class="pwm-item"><div class="analog-top"><label for="pwm">D5 · PWM</label><strong id="pwmValue">'+pwmValue+' / 255</strong></div><input id="pwm" type="range" min="0" max="255" value="'+pwmValue+'"><small>Duty cycle: '+Math.round(pwmValue/255*100)+'%</small></div>';$("pwm").oninput=e=>{pwmValue=Number(e.target.value);$("pwmValue").textContent=pwmValue+" / 255";};}
+function renderPwm(){$("pwms").innerHTML='<div class="pwm-item"><div class="analog-top"><label for="pwm">D5 · PWM</label><strong id="pwmValue">'+pwmValue+' / 255</strong></div><input id="pwm" type="range" min="0" max="255" value="'+pwmValue+'"><small id="pwmDuty">Duty cycle: '+Math.round(pwmValue/255*100)+'%</small></div>';$("pwm").oninput=e=>{pwmValue=Number(e.target.value);pwmOutputs.set(5,pwmValue);$("pwmValue").textContent=pwmValue+" / 255";$("pwmDuty").textContent="Duty cycle: "+Math.round(pwmValue/255*100)+"%";renderOutputs();};}
 renderAnalog();renderPwm();const n=Number(new URLSearchParams(location.search).get("project")||101);loadProject(projects[n]?n:101);
