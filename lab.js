@@ -16,18 +16,24 @@ let buttons=[],pinModes=new Map(),pinValues=new Map(),pwmOutputs=new Map(),analo
 function log(s){$("serial").textContent+="\n"+s;$("serial").scrollTop=$("serial").scrollHeight;}
 function stop(){if(runTimer)clearTimeout(runTimer);runTimer=null;active=false;$("runState").textContent="متوقف";}
 function renderPinOptions(el,selected){el.innerHTML="";DIGITAL_PINS.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent="D"+p;o.selected=p===selected;el.append(o);});}
+function updateLedCard(d,card){
+ const dot=card.querySelector(".led-dot"),state=card.querySelector(".led-state");if(!dot||!state)return;
+ const pwm=pwmOutputs.has(d.pin)?pwmOutputs.get(d.pin):((pinValues.get(d.pin)||0)?255:0),lit=d.connected&&pwm>0;
+ dot.classList.toggle("on",lit);dot.style.opacity=String(lit?Math.max(0.08,pwm/255):1);dot.style.filter=lit?"brightness("+Math.max(0.25,pwm/255)+")":"none";dot.style.boxShadow=lit?"0 0 "+Math.round(18*pwm/255)+"px rgba(255,220,80,"+(pwm/255)+")":"none";
+ state.textContent=!d.connected?"قطع اتصال":(pwm>0?"روشن · شدت "+pwm+"/255":"خاموش");
+}
 function renderLeds(){
  const wrap=$("leds");wrap.innerHTML="";
  ledDevices.forEach(d=>{
-  const card=document.createElement("div");card.className="led-card";
+  const card=document.createElement("div");card.className="led-card";card.dataset.ledId=String(d.id);
   const title=document.createElement("small");title.textContent="LED "+d.id;
-  const dot=document.createElement("span");const pwm=pwmOutputs.has(d.pin)?pwmOutputs.get(d.pin):((pinValues.get(d.pin)||0)?255:0);const lit=d.connected&&pwm>0;dot.className="led-dot"+(lit?" on":"");dot.style.opacity=String(lit?Math.max(0.08,pwm/255):1);dot.style.filter=lit?"brightness("+Math.max(0.25,pwm/255)+")":"none";dot.style.boxShadow=lit?"0 0 "+Math.round(18*pwm/255)+"px rgba(255,220,80,"+(pwm/255)+")":"none";
-  const state=document.createElement("div");state.textContent=!d.connected?"قطع اتصال":(pwm>0?"روشن · شدت "+pwm+"/255":"خاموش");
+  const dot=document.createElement("span");dot.className="led-dot";
+  const state=document.createElement("div");state.className="led-state";
   const pinText=document.createElement("small");pinText.className="connection-label";pinText.textContent="اتصال به پایه D"+d.pin;
   const select=document.createElement("select");select.setAttribute("aria-label","پایه اتصال LED "+d.id);renderPinOptions(select,d.pin);
   select.onchange=()=>{d.pin=Number(select.value);renderAll();stop();$("runStatus").textContent="پایه LED تغییر کرد؛ برای اجرای دوباره برنامه، اجرا را بزنید.";};
   const toggle=document.createElement("button");toggle.textContent=d.connected?"قطع اتصال":"اتصال LED";toggle.onclick=()=>{d.connected=!d.connected;renderAll();};
-  card.append(title,dot,state,pinText,select,toggle);wrap.append(card);
+  card.append(title,dot,state,pinText,select,toggle);wrap.append(card);updateLedCard(d,card);
  });
 }
 function renderInputs(){
@@ -58,7 +64,7 @@ function renderPins(){
 }
 function paintDisplays(){const first=ledDevices[0],on=!!(first&&first.connected&&pinValues.get(first.pin)===1);$("lcd").textContent="ARDUINO LAB\nLED 1: "+(on?"ON":"OFF");$("oled").textContent="D"+(first?first.pin:"—")+" "+(on?"HIGH":"LOW")+"\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · LED1: "+(on?"ON":"OFF");$("matrix").textContent=on?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦";}
 function renderAll(){renderLeds();renderInputs();renderPins();paintDisplays();}
-function renderOutputs(){renderLeds();renderPins();paintDisplays();}
+function renderOutputs(){const wrap=$("leds");ledDevices.forEach(d=>{const card=Array.from(wrap.children).find(x=>Number(x.dataset.ledId)===d.id);if(card)updateLedCard(d,card);});renderPins();paintDisplays();}
 function resetOutputs(){pinModes=new Map();pinValues=new Map();pwmOutputs=new Map();DIGITAL_PINS.forEach(p=>pinValues.set(p,0));renderAll();}
 
 function tokenize(src){
