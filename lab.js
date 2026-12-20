@@ -106,7 +106,7 @@ class Parser{
    const op=this.peek(),prec=Parser.prec[op];if(prec===undefined||prec<min)break;this.take();left={k:"bin",op,left,right:this.expr(prec+([ "=","+=","-=","*=","/="].includes(op)?0:1))};
   }return left;
  }
- prefix(){const t=this.take();if(["!","-","+","++","--"].includes(t))return {k:"unary",op:t,v:this.prefix()};if(t==="("){const e=this.expr();this.expect(")");return e;}if(/^\d/.test(t))return {k:"lit",v:Number(t)};if(t==="true"||t==="false")return {k:"lit",v:t==="true"};if(this.identifier(t))return {k:"id",name:t};throw Error("عبارت نامعتبر در نزدیکی "+t);}
+ prefix(){const t=this.take();if(["!","-","+","++","--"].includes(t))return {k:"unary",op:t,v:this.expr(9)};if(t==="("){const e=this.expr();this.expect(")");return e;}if(/^\d/.test(t))return {k:"lit",v:Number(t)};if(t==="true"||t==="false")return {k:"lit",v:t==="true"};if(this.identifier(t))return {k:"id",name:t};throw Error("عبارت نامعتبر در نزدیکی "+t);}
 }
 Parser.prec={"=":1,"+=":1,"-=":1,"*=":1,"/=":1,"||":3,"&&":4,"==":5,"!=":5,"<":6,">":6,"<=":6,">=":6,"+":7,"-":7,"*":8,"/":8,"%":8};
 
