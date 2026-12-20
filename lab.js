@@ -39,7 +39,7 @@ function renderInputs(){
   select.onchange=()=>{b.pin=Number(select.value);renderAll();stop();$("runStatus").textContent="پایه کلید تغییر کرد؛ برای اجرای دوباره برنامه، اجرا را بزنید.";};
   const press=document.createElement("button");press.textContent=b.pressed?"فشرده":"رها";press.className=b.pressed?"pressed":"";
   press.onpointerdown=()=>{b.pressed=true;renderInputs();};press.onpointerup=press.onpointerleave=()=>{b.pressed=false;renderInputs();};
-  press.onclick=()=>{b.pressed=!b.pressed;renderInputs();};
+  press.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();b.pressed=true;renderInputs();}};press.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){b.pressed=false;renderInputs();}};
   const toggle=document.createElement("button");toggle.textContent=b.connected?"قطع اتصال":"اتصال";toggle.onclick=()=>{b.connected=!b.connected;renderAll();};
   card.append(info,select,press,toggle);wrap.append(card);
  });
@@ -66,7 +66,7 @@ class Parser{
  match(x){if(this.peek()===x){this.i++;return true;}return false;}
  expect(x){if(!this.match(x))throw Error("انتظار "+x+" در نزدیکی "+this.peek());}
  identifier(x){return /^[A-Za-z_]\w*$/.test(x);}
- isType(){return ["int","long","short","byte","bool","boolean","char"].includes(this.peek());}
+ isType(){return ["void","int","long","short","byte","bool","boolean","char"].includes(this.peek());}
  parse(){
   const p={globals:[],functions:{}};
   while(this.peek()!=="<eof>"){
