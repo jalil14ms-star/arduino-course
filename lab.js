@@ -54,7 +54,7 @@ function renderPins(){
   const tr=document.createElement("tr");tr.innerHTML="<td>D"+p+"</td><td>"+mode+"</td><td>"+value+"</td><td>"+(parts.length?parts.join("، "):"بدون اتصال")+"</td>";body.append(tr);
  }
 }
-function renderAll(){renderLeds();renderInputs();renderPins();const first=ledDevices[0],on=!!(first&&first.connected&&pinValues.get(first.pin)===1);$("lcd").textContent="ARDUINO LAB\nLED 1: "+(on?"ON":"OFF");$("oled").textContent="D"+(first?first.pin:"—")+" "+(on?"HIGH":"LOW")+"\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · LED1: "+(on?"ON":"OFF");$("matrix").textContent=on?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦";}
+function paintDisplays(){const first=ledDevices[0],on=!!(first&&first.connected&&pinValues.get(first.pin)===1);$("lcd").textContent="ARDUINO LAB\\nLED 1: "+(on?"ON":"OFF");$("oled").textContent="D"+(first?first.pin:"—")+" "+(on?"HIGH":"LOW")+"\\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · LED1: "+(on?"ON":"OFF");$("matrix").textContent=on?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦";}\nfunction renderAll(){renderLeds();renderInputs();renderPins();paintDisplays();}\nfunction renderOutputs(){renderLeds();renderPins();paintDisplays();}
 function resetOutputs(){pinModes=new Map();pinValues=new Map();DIGITAL_PINS.forEach(p=>pinValues.set(p,0));renderAll();}
 
 function tokenize(src){
@@ -130,7 +130,7 @@ function makeRuntime(program){
    const name=n.callee.name,args=n.args.map(ev),pin=Number(args[0]);
    if(name==="pinMode"){pinModes.set(pin,String(args[1]));return 0;}
    if(name==="digitalRead"){const b=buttons.find(x=>x.connected&&x.pin===pin);return b?(b.pressed?0:1):1;}
-   if(name==="digitalWrite"){pinValues.set(pin,args[1]?1:0);renderAll();return 0;}
+   if(name==="digitalWrite"){pinValues.set(pin,args[1]?1:0);renderOutputs();return 0;}
    if(name==="analogRead")return analogValues[pin]||0;
    if(name==="analogWrite"){pwmValue=Math.max(0,Math.min(255,Number(args[1])));return 0;}
    if(name==="Serial.begin")return 0;
@@ -154,7 +154,7 @@ function advance(){
  if(!active||!loopGenerator)return;
  try{
   let r=loopGenerator.next();while(!r.done&&!(typeof r.value==="number"&&r.value>0))r=loopGenerator.next();
-  renderAll();if(!active)return;
+  if(!active)return;
   if(r.done){loopGenerator=compiled.loop();runTimer=setTimeout(advance,10);}else runTimer=setTimeout(advance,r.value);
  }catch(e){stop();$("runStatus").textContent="خطای شبیه‌سازی: "+e.message;log("ERROR: "+e.message);}
 }
