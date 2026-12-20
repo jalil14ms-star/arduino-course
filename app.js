@@ -201,7 +201,7 @@ function showSlide(){
  const body=document.getElementById('dialogBody');
  const imageItems=Array.isArray(s.images)&&s.images.length?s.images:[{src:art(s.number),caption:isPhoto(s.number)?'عکس مرجع؛ مشخصات عکاس و مجوز در صفحه اعتبار تصاویر آمده است':'شماتیک یا تصویر آموزشی مرتبط با این بخش'}];
  const gallery='<div class="lesson-gallery">'+imageItems.map(item=>'<figure class="lesson-figure"><img src="'+esc(item.src)+'" alt="'+esc(item.caption||s.title)+'" loading="lazy"><figcaption>'+esc(item.caption||s.title)+'</figcaption></figure>').join('')+'</div>';
- body.innerHTML=gallery+technicalRef(s.number)+renderBody(s.body);
+ const labLink=s.number>=101&&s.number<=105?'<div class="tech-reference"><a class="btn primary" href="lab.html?project='+s.number+'" target="_blank" rel="noopener">اجرای همین پروژه در آزمایشگاه مجازی ←</a></div>':'';\n body.innerHTML=gallery+technicalRef(s.number)+labLink+renderBody(s.body);
  document.getElementById('prevLesson').disabled=current===0;
  document.getElementById('nextLesson').disabled=current===allSlides.length-1;
 }
