@@ -68,15 +68,34 @@ function renderLeds(){const wrap=$("leds");wrap.innerHTML="";[8,9,10,11].forEach
 function renderPins(){const tbody=$("pinTable");tbody.innerHTML="";for(let p=2;p<=13;p++){const tr=document.createElement("tr");const isOut=Object.hasOwn(ledState,p);tr.innerHTML='<td>D'+p+'</td><td>'+(isOut?"OUTPUT":"INPUT")+'</td><td>'+(isOut?(ledState[p]?"HIGH":"LOW"):"—")+'</td><td class="'+(connectedLeds.has(p)?"connected":"disconnected")+'">'+(connectedLeds.has(p)?"متصل":"بدون اتصال")+'</td>';tbody.append(tr)}}
 function paint(){renderLeds();renderPins();$("lcd").textContent="ARDUINO LAB\n"+(ledState[8]?"LED 1: ON":"LED 1: OFF");$("oled").textContent="D8 "+(ledState[8]?"HIGH":"LOW")+"\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · D8: "+(ledState[8]?"ON":"OFF");$("matrix").textContent=ledState[8]?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦"}
 function resetOutputs(){ledState={8:false,9:false,10:false,11:false};phase=0;paint()}
-function simulateOnce(){const code=$("code").value;if(!code.trim()){ $("runStatus").textContent="کدی برای اجرا وجود ندارد.";return}const type=projectConfig.type;
-if(type==="steady"){ledState[8]=true}
-else if(type==="blink"){ledState[8]=phase%2===0;phase++}
-else if(type==="alternate"){ledState[8]=phase%2===0;ledState[9]=!ledState[8];phase++}
-else if(type==="traffic"){const seq=[{8:false,9:false,10:true},{8:false,9:true,10:false},{8:true,9:false,10:false}];Object.assign(ledState,seq[phase%3]);phase++}
-else if(type==="button"){const b=buttons.find(x=>x.pin===2);ledState[8]=!!(b&&b.connected&&b.pressed)}
-else{
-const writes=[...code.matchAll(/digitalWrite\s*\(\s*(\d+)\s*,\s*(HIGH|LOW)\s*\)/g)];if(!writes.length){$("runStatus").textContent="این نسخه فقط زیرمجموعه‌ای از دستورات Arduino را شبیه‌سازی می‌کند. از الگوهای پروژه‌های آماده یا digitalWrite و delay استفاده کنید.";stop();return}writes.forEach(m=>{ledState[+m[1]]=m[2]==="HIGH"})}
-paint();$("runStatus").textContent="شبیه‌سازی منطقی اجرا شد؛ تغییر کد برای این پروژه در حد دستورات پشتیبانی‌شده اعمال می‌شود."}
+function simulateOnce(){
+ const code=$("code").value;
+ if(!code.trim()){$("runStatus").textContent="کدی برای اجرا وجود ندارد.";return}
+ // پشتیبانی آموزشی از digitalRead برای کلید فعال با صفر
+ if(/digitalRead\\s*\\(\\s*2\\s*\\)/.test(code)&&/if\\s*\\(/.test(code)){
+   const b=buttons.find(x=>x.pin===2);
+   const pressed=!!(b&&b.connected&&b.pressed);
+   const lowCondition=/digitalRead\\s*\\(\\s*2\\s*\\)\\s*==\\s*LOW/.test(code);
+   const highCondition=/digitalRead\\s*\\(\\s*2\\s*\\)\\s*==\\s*HIGH/.test(code);
+   const shouldOn=lowCondition?pressed:highCondition?!pressed:pressed;
+   const target=+(code.match(/digitalWrite\\s*\\(\\s*(\\d+)\\s*,/ )||[])[1]||8;
+   ledState[target]=shouldOn;
+ } else {
+   const ops=[...code.matchAll(/digitalWrite\\s*\\(\\s*(\\d+)\\s*,\\s*(HIGH|LOW)\\s*\\)|delay\\s*\\(\\s*(\\d+)\\s*\\)|analogWrite\\s*\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*\\)/g)];
+   if(!ops.length){$("runStatus").textContent="دستور قابل شبیه‌سازی پیدا نشد. فعلاً از pinMode، digitalWrite، delay، digitalRead و analogWrite در الگوهای ساده استفاده کنید.";stop();return}
+   let foundDelay=false,executed=false;
+   while(phase<ops.length){
+     const m=ops[phase++];
+     if(m[1]){ledState[+m[1]]=m[2]==="HIGH";executed=true}
+     else if(m[4]){pwmValue=Math.max(0,Math.min(255,+m[5]));$("pwm").value=pwmValue;$("pwmValue").textContent=pwmValue+" / 255";$("pwms").querySelector("small").textContent="Duty cycle: "+Math.round(pwmValue/255*100)+"%";executed=true}
+     else if(m[3]){foundDelay=true;break}
+   }
+   if(phase>=ops.length)phase=0;
+   if(!executed&&!foundDelay){$("runStatus").textContent="دستور قابل اجرا در این نسخه پیدا نشد.";stop();return}
+ }
+ paint();
+ $("runStatus").textContent="دستورات پشتیبانی‌شده در شبیه‌ساز اجرا شدند. این محیط کامپایلر کامل Arduino نیست.";
+}
 function run(){stop();if(!$("code").value.trim())return;$("runState").textContent="در حال اجرا";active=true;simulateOnce();runTimer=setInterval(()=>{if(active)simulateOnce()},projectConfig.type==="traffic"?2000:1000)}
 function loadProject(n){if(!projects[n])return;current=n;projectConfig=projects[n];$("code").value=projectConfig.code;connectedLeds=new Set(projectConfig.leds);buttons=projectConfig.buttons.map(pin=>({pin,pressed:false,connected:true}));stop();resetOutputs();renderInputs();renderLeds();renderPins();$("runStatus").textContent=projectConfig.name+" بارگذاری شد. برای شروع اجرا را بزنید.";log("Loaded: "+projectConfig.name);history.replaceState(null,"","?project="+n)}
 Object.entries(projects).forEach(([n,p])=>$("projectSelect").add(new Option(p.name,n)));
