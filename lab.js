@@ -38,7 +38,8 @@ function renderInputs(){
   const select=document.createElement("select");select.setAttribute("aria-label","پایه اتصال کلید "+(i+1));renderPinOptions(select,b.pin);
   select.onchange=()=>{b.pin=Number(select.value);renderAll();stop();$("runStatus").textContent="پایه کلید تغییر کرد؛ برای اجرای دوباره برنامه، اجرا را بزنید.";};
   const press=document.createElement("button");press.textContent=b.pressed?"فشرده":"رها";press.className=b.pressed?"pressed":"";
-  const setPressed=value=>{b.pressed=value;press.textContent=value?"فشرده":"رها";press.classList.toggle("pressed",value);};\n  press.onpointerdown=()=>setPressed(true);press.onpointerup=press.onpointerleave=()=>setPressed(false);
+  const setPressed=value=>{b.pressed=value;press.textContent=value?"فشرده":"رها";press.classList.toggle("pressed",value);};
+  press.onpointerdown=()=>setPressed(true);press.onpointerup=press.onpointerleave=()=>setPressed(false);
   press.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();setPressed(true);}};press.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();setPressed(false);}};
   const toggle=document.createElement("button");toggle.textContent=b.connected?"قطع اتصال":"اتصال";toggle.onclick=()=>{b.connected=!b.connected;renderAll();};
   card.append(info,select,press,toggle);wrap.append(card);
