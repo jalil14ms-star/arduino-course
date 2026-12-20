@@ -62,7 +62,7 @@ function renderPins(){
   const tr=document.createElement("tr");tr.innerHTML="<td>D"+p+"</td><td>"+mode+"</td><td>"+value+"</td><td>"+(parts.length?parts.join("، "):"بدون اتصال")+"</td>";body.append(tr);
  }
 }
-function paintDisplays(){const first=ledDevices[0],on=!!(first&&first.connected&&pinValues.get(first.pin)===1);$("lcd").textContent="ARDUINO LAB\nLED 1: "+(on?"ON":"OFF");$("oled").textContent="D"+(first?first.pin:"—")+" "+(on?"HIGH":"LOW")+"\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · LED1: "+(on?"ON":"OFF");$("matrix").textContent=on?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦";}
+function paintDisplays(){const first=ledDevices[0],level=first?(pwmOutputs.has(first.pin)?pwmOutputs.get(first.pin):((pinValues.get(first.pin)||0)?255:0)):0,on=!!(first&&first.connected&&level>0);$("lcd").textContent="ARDUINO LAB\nLED 1: "+(on?"ON":"OFF");$("oled").textContent="D"+(first?first.pin:"—")+" PWM "+level+"\nA0 "+analogValues[0];$("seven").textContent=String(analogValues[0]).padStart(4,"0");$("tft").querySelector("span").textContent="A0: "+analogValues[0]+" · PWM: "+level+"/255";$("matrix").textContent=on?"▣ ▣ ▣ ▣":"▦ ▦ ▦ ▦";}
 function renderAll(){renderLeds();renderInputs();renderPins();paintDisplays();}
 function renderOutputs(){const wrap=$("leds");ledDevices.forEach(d=>{const card=Array.from(wrap.children).find(x=>Number(x.dataset.ledId)===d.id);if(card)updateLedCard(d,card);});renderPins();paintDisplays();}
 function resetOutputs(){pinModes=new Map();pinValues=new Map();pwmOutputs=new Map();DIGITAL_PINS.forEach(p=>pinValues.set(p,0));renderAll();}
