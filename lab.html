@@ -1,32 +1,14 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081b2c">
-<title>آزمایشگاه مجازی آردوینو</title>
-<link rel="stylesheet" href="lab.css?v=1">
-</head>
-<body>
-<header class="top"><a href="index.html">← بازگشت به آموزش</a><strong>⚡ آزمایشگاه مجازی</strong><span id="boardName">Arduino Uno R3</span></header>
-<main>
-<section class="intro"><div><small>محیط آزمایش و یادگیری</small><h1>آزمایشگاه مجازی آردوینو</h1><p>ورودی‌ها را تغییر دهید، خروجی‌ها را مشاهده کنید و کد را ویرایش کنید.</p></div><div class="toolbar"><select id="projectSelect" aria-label="پروژه آماده"><option value="">پروژه آماده را انتخاب کنید</option></select><button id="loadProject">بارگذاری پروژه</button></div></section>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081b2c"><title>آزمایشگاه مجازی آردوینو</title><link rel="stylesheet" href="lab.css?v=pin-map-20261220"></head>
+<body><header class="top"><a href="index.html">← بازگشت به آموزش</a><strong>⚡ آزمایشگاه مجازی</strong><span id="boardName">Arduino Uno R3</span></header><main>
+<section class="intro"><div><small>محیط آزمایش و یادگیری</small><h1>آزمایشگاه مجازی آردوینو</h1><p>قطعات را به پایه دلخواه وصل کنید، کد را بنویسید و رفتار ورودی و خروجی را آزمایش کنید.</p></div><div class="toolbar"><select id="projectSelect" aria-label="پروژه آماده"></select><button id="loadProject">بارگذاری پروژه</button></div></section>
 <div class="layout">
-<section class="panel code-panel"><div class="panel-head"><h2>ویرایشگر کد Arduino C++</h2><span class="tag">قابل ویرایش</span></div><textarea id="code" spellcheck="false" aria-label="کد برنامه"></textarea><div class="actions"><button class="primary" id="run">▶ اجرا</button><button id="pause">توقف</button><button id="reset">بازنشانی</button><button id="restore">بازگردانی کد پروژه</button></div><p id="runStatus" class="status" role="status">کد پروژه را انتخاب کنید یا کد خودتان را بنویسید.</p><div class="note">نسخه آزمایشی از مجموعه محدودی از دستورات رایج Arduino پشتیبانی می‌کند؛ کامپایلر کامل Arduino IDE نیست.</div></section>
-<section class="panel"><div class="panel-head"><h2>نمایش برد و خروجی‌ها</h2><span class="tag" id="runState">متوقف</span></div><div class="board">
-<div class="board-title">ARDUINO <b>UNO</b></div><div class="board-chip">ATmega328P</div><div class="pin-grid" id="pinGrid"></div>
-<div class="output-grid" id="leds"></div>
-</div><div class="panel-head subhead"><h3>کنترل ورودی‌های دیجیتال</h3><button id="addButton">＋ افزودن کلید</button></div><div id="inputs" class="input-list"></div></section>
+<section class="panel code-panel"><div class="panel-head"><h2>ویرایشگر کد Arduino C++</h2><span class="tag">قابل ویرایش</span></div><textarea id="code" spellcheck="false" aria-label="کد برنامه"></textarea><div class="actions"><button class="primary" id="run">▶ اجرا</button><button id="pause">توقف</button><button id="reset">بازنشانی</button><button id="restore">بازگردانی کد پروژه</button></div><p id="runStatus" class="status" role="status">کد پروژه را انتخاب کنید یا کد خودتان را بنویسید.</p><div class="note">این نسخه بخشی از زبان Arduino را تفسیر می‌کند: متغیرها، آرایه‌ها، شرط‌ها، حلقه for، digitalRead، digitalWrite و delay. این محیط کامپایلر کامل Arduino IDE نیست.</div></section>
+<section class="panel"><div class="panel-head"><h2>نمایش برد و خروجی‌ها</h2><span class="tag" id="runState">متوقف</span></div><div class="board"><div class="board-title">ARDUINO <b>UNO</b></div><div class="board-chip">ATmega328P</div><div class="pin-grid" id="pinGrid"></div><div class="panel-head subhead"><h3>LEDهای مجازی و پایه اتصال</h3><button id="addLed">＋ افزودن LED</button></div><div class="output-grid" id="leds"></div></div>
+<div class="panel-head subhead"><h3>کلیدهای ورودی و پایه اتصال</h3><button id="addButton">＋ افزودن کلید</button></div><div class="note connection-note">برای هر قطعه، پایه را از فهرست انتخاب کنید. شماره پایه انتخاب‌شده باید با شماره پایه در pinMode، digitalRead و digitalWrite کد یکسان باشد. در INPUT_PULLUP، فشردن کلید مقدار LOW ایجاد می‌کند.</div><div id="inputs" class="input-list"></div></section>
 <section class="panel"><div class="panel-head"><h2>ورودی‌های آنالوگ</h2><span class="tag">ADC · 10 bit</span></div><div id="analogs"></div></section>
 <section class="panel"><div class="panel-head"><h2>خروجی PWM</h2><span class="tag">0 تا 255</span></div><div id="pwms"></div></section>
-<section class="panel displays"><div class="panel-head"><h2>نمایشگرهای مجازی</h2><span class="tag">قابل توسعه</span></div><div class="display-grid">
-<div class="device"><small>7-Segment</small><div class="seven" id="seven">8.8.8.8</div><span>سون‌سگمنت چهاررقمی</span></div>
-<div class="device"><small>LCD 16×2</small><div class="lcd" id="lcd">ARDUINO LAB<br>LCD 16x2 READY</div><span>LCD کاراکتری</span></div>
-<div class="device"><small>OLED</small><div class="oled" id="oled">OLED DISPLAY<br>READY</div><span>SSD1306 · گرافیک تک‌رنگ</span></div>
-<div class="device"><small>TFT</small><div class="tft" id="tft"><b> TFT DISPLAY </b><span>COLOR SCREEN</span><i></i></div><span>نمایشگر رنگی</span></div>
-<div class="device"><small>LED Matrix</small><div class="matrix" id="matrix">▦ ▦ ▦ ▦</div><span>ماتریس LED 8×8</span></div>
-</div><p class="note">این نمایشگرها در این نسخه پنل‌های نمایشی اولیه‌اند؛ اتصال کتابخانه‌ها و شبیه‌سازی دقیق پروتکل‌های هر مدل در مراحل بعد اضافه می‌شود.</p></section>
+<section class="panel displays"><div class="panel-head"><h2>نمایشگرهای مجازی</h2><span class="tag">قابل توسعه</span></div><div class="display-grid"><div class="device"><small>7-Segment</small><div class="seven" id="seven">8.8.8.8</div><span>سون‌سگمنت چهاررقمی</span></div><div class="device"><small>LCD 16×2</small><div class="lcd" id="lcd">ARDUINO LAB<br>LCD 16x2 READY</div><span>LCD کاراکتری</span></div><div class="device"><small>OLED</small><div class="oled" id="oled">OLED DISPLAY<br>READY</div><span>SSD1306 · گرافیک تک‌رنگ</span></div><div class="device"><small>TFT</small><div class="tft" id="tft"><b>TFT DISPLAY</b><span>COLOR SCREEN</span><i></i></div><span>نمایشگر رنگی</span></div><div class="device"><small>LED Matrix</small><div class="matrix" id="matrix">▦ ▦ ▦ ▦</div><span>ماتریس LED 8×8</span></div></div><p class="note">این نمایشگرها در این نسخه پنل‌های نمایشی اولیه‌اند؛ شبیه‌سازی دقیق کتابخانه‌ها و پروتکل‌ها هنوز پیاده‌سازی نشده است.</p></section>
 <section class="panel"><div class="panel-head"><h2>Serial Monitor</h2><button id="clearSerial">پاک‌کردن</button></div><div class="serial" id="serial" aria-live="polite">آماده دریافت پیام سریال…</div><div class="serial-send"><input id="serialInput" placeholder="متن ارسالی به برنامه"><button id="sendSerial">ارسال</button></div></section>
-<section class="panel"><div class="panel-head"><h2>وضعیت پایه‌ها</h2><span class="tag">Digital I/O</span></div><div class="table-wrap"><table><thead><tr><th>پایه</th><th>جهت</th><th>مقدار</th><th>اتصال مجازی</th></tr></thead><tbody id="pinTable"></tbody></table></div></section>
-</div>
-<footer>آزمایشگاه مجازی آموزشی · شبیه‌سازی منطقی، نه مدار فیزیکی</footer>
-</main><script src="lab.js?v=1"></script></body></html>
+<section class="panel"><div class="panel-head"><h2>وضعیت پایه‌ها</h2><span class="tag">Digital I/O</span></div><div class="table-wrap"><table><thead><tr><th>پایه</th><th>جهت تعریف‌شده در کد</th><th>مقدار</th><th>قطعات متصل</th></tr></thead><tbody id="pinTable"></tbody></table></div></section></div><footer>آزمایشگاه مجازی آموزشی · شبیه‌سازی منطقی، نه مدار فیزیکی</footer></main><script src="lab.js?v=pin-map-20261220"></script></body></html>
