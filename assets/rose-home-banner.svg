@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">گل رز سرخ</title><desc id="desc">تصویر هنری یک گل رز سرخ با برگ‌های سبز در پس‌زمینه‌ای تیره و آرام</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d2936"/><stop offset="1" stop-color="#173e43"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#b7e4bd" stop-opacity=".28"/><stop offset="1" stop-color="#b7e4bd" stop-opacity="0"/></radialGradient>
+ <linearGradient id="leaf" x2=".8" y2="1"><stop stop-color="#7fbd79"/><stop offset=".55" stop-color="#286d50"/><stop offset="1" stop-color="#123f3b"/></linearGradient>
+ <linearGradient id="petal" x2=".9" y2="1"><stop stop-color="#ff6b79"/><stop offset=".35" stop-color="#e52848"/><stop offset=".78" stop-color="#a90e35"/><stop offset="1" stop-color="#650d2d"/></linearGradient>
+ <linearGradient id="petal2" x2="1" y2="1"><stop stop-color="#ff9aa0"/><stop offset=".45" stop-color="#e83c58"/><stop offset="1" stop-color="#8c1238"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="520" rx="34" fill="url(#bg)"/>
+<circle cx="820" cy="235" r="300" fill="url(#glow)"/>
+<g opacity=".22" fill="#9acb9a"><circle cx="150" cy="90" r="3"/><circle cx="250" cy="390" r="2"/><circle cx="1030" cy="100" r="3"/><circle cx="1080" cy="410" r="2"/><circle cx="540" cy="65" r="2"/></g>
+<ellipse cx="790" cy="452" rx="220" ry="24" fill="#020e13" opacity=".45" filter="url(#shadow)"/>
+<path d="M790 265 C790 330 770 402 820 490" fill="none" stroke="#367b50" stroke-width="18" stroke-linecap="round"/>
+<path d="M797 370 C690 310 625 330 592 398 C674 421 752 409 797 370Z" fill="url(#leaf)"/>
+<path d="M804 418 C900 337 989 351 1020 420 C941 455 867 454 804 418Z" fill="url(#leaf)"/>
+<path d="M592 398 Q690 376 797 370 M804 418 Q916 398 1020 420" fill="none" stroke="#a1d18b" stroke-opacity=".45" stroke-width="3"/>
+<g transform="translate(790 220)">
+ <ellipse rx="185" ry="166" fill="#5e102e" opacity=".45" filter="url(#shadow)"/>
+ <path d="M-155 42 C-225 -38 -143 -164 -37 -155 C-5 -235 119 -188 133 -106 C231 -67 208 63 136 103 C94 204 -50 194 -93 132 C-171 141 -220 90 -155 42Z" fill="url(#petal)"/>
+ <path d="M-132 31 C-192 -43 -116 -139 -34 -116 C-8 -188 93 -151 102 -86 C183 -46 162 48 103 79 C64 153 -47 153 -78 100 C-141 113 -175 69 -132 31Z" fill="url(#petal2)"/>
+ <path d="M-94 22 C-143 -35 -79 -105 -18 -83 C10 -137 83 -106 77 -54 C137 -18 116 44 63 59 C42 116 -31 119 -54 72 C-105 80 -128 49 -94 22Z" fill="url(#petal)"/>
+ <path d="M-54 8 C-80 -27 -43 -70 -5 -54 C20 -89 66 -62 50 -25 C91 1 67 43 32 40 C17 77 -28 76 -34 44 C-68 46 -79 25 -54 8Z" fill="url(#petal2)"/>
+ <path d="M-22 1 C-32 -20 -10 -38 9 -24 C29 -38 45 -15 29 1 C43 19 20 35 5 22 C-11 37 -31 22 -22 1Z" fill="#8f1536"/>
+ <path d="M-145 -4 C-135 -76 -80 -125 -28 -125 M-86 103 C-25 155 53 130 84 91 M-30 -71 C12 -100 65 -72 78 -38" fill="none" stroke="#ffb0b2" stroke-opacity=".48" stroke-width="8" stroke-linecap="round"/>
+ <g fill="#fff" opacity=".48"><circle cx="-94" cy="-106" r="7"/><circle cx="89" cy="-116" r="5"/><circle cx="142" cy="14" r="6"/><circle cx="-143" cy="68" r="4"/></g>
+</g>
+<g transform="translate(250 170)" opacity=".55"><path d="M0 180 C-20 100 -4 35 54 0 C70 73 45 130 0 180Z" fill="url(#leaf)"/><path d="M5 175 Q25 88 54 0" fill="none" stroke="#b2d79b" stroke-width="3"/></g>
+<text x="82" y="180" fill="#d9eee4" font-family="sans-serif" font-size="24" letter-spacing="5">A SMALL MOMENT OF BEAUTY</text>
+<text x="82" y="236" fill="#fff7f3" font-family="sans-serif" font-size="54" font-weight="700">یک شاخه گل رز</text>
+<text x="82" y="284" fill="#b8d4ca" font-family="sans-serif" font-size="23">زیبایی ساده، در آغاز مسیر یادگیری</text>
+</svg>
