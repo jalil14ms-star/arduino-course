@@ -60,3 +60,9 @@ footer{background:#04101a;border-top:1px solid var(--line);color:#b5c8d3}
 dialog{background:#10283a;color:#edf7fa} .dialog-head button{background:#1b3b50;color:white}.lesson-body{color:#c3d3dc}.lesson-figure{background:#173448;border-color:#31586a}.lesson-figure figcaption{color:#b1c9d5}.lesson-table{background:#10283a;color:#eaf5f8}.lesson-table th{background:#1b4054;color:#effaff}.lesson-table td,.lesson-table th{border-color:#345468}
 @media(max-width:850px){.chapter-list,.project-list{grid-template-columns:1fr}.circuit-art{height:330px}.future-section{margin:0 20px 70px}}
 @media(max-width:560px){.topbar nav{background:#0d2536}.hero{margin-top:32px}.hero h1{font-size:37px}.circuit-art{height:270px}.catalog-panel{padding:10px 14px}.catalog-heading{display:block}.catalog-heading small{display:block}.chapter-card .chapter-art{width:54px;height:54px;flex-basis:54px}.future-section{padding:23px;align-items:flex-start;gap:15px}.future-icon{width:54px;height:54px;flex-basis:54px;font-size:32px}.about{padding-top:30px}}
+
+
+/* تصویر گل رز در بالای صفحه اصلی */
+.rose-top-banner{height:138px;width:100%;overflow:hidden;background:#102536;border-bottom:1px solid rgba(170,205,220,.16)}
+.rose-top-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+@media(max-width:560px){.rose-top-banner{height:104px}}
